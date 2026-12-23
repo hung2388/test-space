@@ -1,53 +1,35 @@
-# 05 — Implementation Plan with Mandatory Visual QA Gates (v5.1.0)
+# ShuttleSlot Flagship — Spec 05: Phased Upgrade Plan to v4.0 (Zero Coded Figures)
 
-> **Quy tắc sắt:** Chỉ bắt đầu thực hiện Phase 1 sau khi người dùng đã đọc và duyệt Spec v5.1.
-
----
-
-## Phase 1 — Xử Lý Lại Toàn Bộ Tài Nguyên Lỗi & Visual QA Bằng Mắt (Asset Gate)
-1. **Xóa ngay các file lỗi từ bản nháp:**
-   - Xóa `assets/images/arena-panorama-branded.jpg` (bản vẽ PIL giả).
-   - Xóa `assets/images/cutouts/shuttle-drop-1.png` & `shuttle-drop-2.png` (bản cắt mẻ lông & dính nền xám).
-2. **Tạo mới bằng AI (KHÔNG vẽ PIL):**
-   - Chạy `image-generator` **AI Image Edit thật** trên `d:\test\assets\images\arena-panorama.jpg` → xuất `assets/images/arena-panorama-branded.jpg` (treo bạt căng logo SHUTTLESLOT dọc trần đúng phối cảnh 3D & ánh sáng thật).
-   - Chạy `image-generator` tạo `assets/images/net-edge-closeup.jpg` (ảnh chụp thật siêu cận mép lưới nhà thi đấu tối, bokeh sâu, 0 người, 0 vợt — làm nền cho S12).
-   - Chạy `image-generator` tạo ảnh quả cầu lông ngỗng chuẩn trên nền xanh lá chroma-key để tách thành `assets/images/cutouts/shuttle-clean.png` nguyên vẹn từng sợi lông trắng.
-3. **Tách nền lại sạch 100% cho Vợt & Ống Cầu:**
-   - Tách lại `cutouts/racket-lining.png` (đục trong suốt **cả nền ngoài lẫn lòng mặt lưới bên trong khung vợt**, khử viền trắng 1px; hoặc dùng bản `media_1798016712786_c19f4b52.jpg` có bìa logo Li-Ning Axforce nếu bạn chọn).
-   - Tách lại `cutouts/tube-g100.png` sạch 100% đáy ống, không dính nền xám hay lông cầu thừa.
-4. **Cổng Visual QA Bắt Buộc (`BR-31`):** Mở xem trực quan từng file vừa tạo/tách bằng `read_file` — nếu còn bất kỳ lỗi viền trắng, mẻ lông hay bạt giả nào thì sửa lại ngay tại chỗ, không mang sang Phase 2.
+> **Version:** 4.0.0  
+> **Depends on:** `specs/00-constitution.md` → `specs/04-canvas-and-js-architecture.md`  
+> **Rule:** Chỉ chạy triển khai sau khi người dùng duyệt bộ Spec v4.0.
 
 ---
 
-## Phase 2 — Dựng Lại HTML & CSS Chuẩn Cao Cấp (Full-Craft Recovery)
-1. Viết lại `index.html` theo đúng cấu trúc v5.1:
-   - Cụm `<div class="arch-cinema-cluster">` chứa **Single Continuous Camera Viewport** cho `S05 → S06 → S07 → S08`.
-   - Khôi phục **Hotspots + Popover** cho S09 (3 hạng sân, Standard dùng `arena-panorama-branded.jpg`).
-   - Khôi phục **3 Quotes tay vợt** ở S15 + thiết kế lại 4 thẻ **Portrait Metallic Cards** đầy đặn.
-   - Bố cục S16 đặt chữ & CTA ở khoảng tối phía trên để **lộ trọn 100% bàn tay & bộ vợt-cầu-khăn ở nửa dưới**.
-2. Viết lại `assets/css/scenes.css` đầy đủ, chỉn chu (100% dùng đúng token trong `tokens.css`, kiểm định 0 biến `var(--...)` lỗi).
+## 1. Kế hoạch Nâng cấp 4 Pha (Tối ưu tốc độ, không phá vỡ các phần đã duyệt!)
 
----
+```mermaid
+flowchart LR
+    U1["Phase 1<br/>Tạo 05 Ảnh Điện Ảnh HD Mới<br/>(S01, S04, S06, S07, S16)"] --> U2["Phase 2<br/>Cập nhật index.html & scenes.css<br/>(Xóa 100% Figure Code)"]
+    U2 --> U3["Phase 3<br/>Tinh gọn canvas-engine.js (4 VFX Modes)<br/>& Nâng cấp scroll-choreography.js"]
+    U3 --> U4["Phase 4<br/>Cập nhật & Pass Hard Harness v4.0<br/>(13 Ảnh HD + Zero Coded Figures)"]
+```
 
-## Phase 3 — Phục Hồi Prototype Smash Engine & Viết Lại JS Choreography v5.1
-1. **`assets/js/canvas-engine.js`:**
-   - Khôi phục **100% engine Smash của `prototype.js`** (3D Emerald Court Floor, 28 speed lines, 5 slipstream ribbons, 2 shock chevrons, impact flash + micro-shake + 48 sparks).
-   - Thêm chế độ **`net-rally`** (quỹ đạo khí động học 20 giây đủ 4 cú đánh trên nền ảnh mép lưới thật S12).
-   - Giữ `volumetric-lights` (S01 bật *"cạch!"* & tắt phụt, S04, S16) và `prestige-bokeh` (S15).
-   - Tuyệt đối KHÔNG có `elastic-net` ở S02.
-2. **`assets/js/scroll-choreography.js`:**
-   - S01: Đen xì → *Cạch!* Spotlight cone rọi sân → Chữ vào → Cuối scene tắt phụt đen xì.
-   - S02: Ảnh `hero-silhouette.jpg` tĩnh 100% nổi lên từ màn đen trước → Chữ *"Hơi thở của sự tập trung."* mới vào.
-   - S03: Trigger-X giữ nguyên chuẩn prototype + HUD mới (`426 KM/H` center-bottom, `0.15s` đủ câu top-right).
-   - S05 → S06 → S07 → S08: Điều khiển 1 Continuous Camera Viewport (S05 tan chữ → S06 zoom sâu mặt sân gần nhất → S07 tilt-up trần đèn → S08 pan ngang điều hòa).
-   - S10: Floating cutouts parallax chiều sâu + 3 quả cầu rơi tách dần khỏi miệng ống G100.
-3. **`assets/js/venue-map.js`:** Bản đồ Leaflet Dark Matter + 3 Pin sonar + nút Toàn quốc + đồng bộ ảnh & hồ sơ sân.
-4. **`assets/js/interactions.js`:** Hand-Grab CTA (Hover sáng cán vợt + Click nắm chặt cán vợt `700ms` rồi mở đặt sân), Hotspots S09, Glare toggle S07, Metallic card glare theo chuột S15, Partner modal.
-5. **`assets/js/main.js`:** Lenis `wheelMultiplier: 0.55`, `lerp: 0.08`.
+### Phase 1 — Sinh 05 Ảnh Điện Ảnh HD Mới (Nano Banana song song) & Kiểm định `CB-3`
+1. `assets/images/opening-arena-dark.jpg` *(Scene 01 Mở đầu — đồng tông 100% với `hero-silhouette.jpg`!)*
+2. `assets/images/scale-arena-hall.jpg` *(Scene 04 Quy mô)*
+3. `assets/images/mat-footwork-macro.jpg` *(Scene 06 Mặt thảm macro chân thật)*
+4. `assets/images/lighting-ceiling-real.jpg` *(Scene 07 Trần & đèn hành lang 45° thật)*
+5. `assets/images/finale-lit-court.jpg` *(Scene 16 Sân sáng đèn & quả cầu chờ giao)*
 
----
+### Phase 2 — Nâng cấp `index.html` & `assets/css/scenes.css`
+- Giữ nguyên vẹn 100% các Scene đã đạt chuẩn vàng (`S02`, `S03`, `S05`, `S08`, `S09`, `S10`).
+- Thay thế toàn bộ figure code ở `S01, S04, S06, S07, S11, S12, S13, S14, S15, S16` bằng khung ảnh điện ảnh HD + lớp scrim hòa nền không vết cắt + điểm chú thích quang học trên ảnh thật.
 
-## Phase 4 — Hard Harness v5.1 (G1 → G4) & Nghiệm Thu Trực Quan
-1. Cập nhật `tests/test_static_and_assets.py` bổ sung kiểm tra tự động **`TM-STATIC-05`**: mọi `var(--...)` trong toàn bộ CSS đều phải tồn tại trong `tokens.css` (ngăn vĩnh viễn lỗi nhầm tên biến CSS!).
-2. Chạy `python scripts/verify_gates.py` đạt **100% PASS** mọi gate (`G1` → `G4`).
-3. Khởi động/xác nhận preview tại `http://127.0.0.1:8088/` và báo user nghiệm thu.
+### Phase 3 — Tinh gọn `canvas-engine.js`, `scroll-choreography.js`, `interactions.js` & `main.js`
+- Xóa bỏ vĩnh viễn các hàm vẽ figure (`drawCourtGeometry`, `drawLightingAndAirflow`, `drawVietnamNetwork`, `drawLightArchitecturalGrid`).
+- Nâng cấp hiệu ứng **Khai màn bật đèn sân khấu thực tế** ở Scene 01 (đồng bộ hoàn toàn ánh sáng sang Scene 02), **cross-dissolve 3 ảnh sân Sáng→Chiều→Đêm** ở Scene 11, **so sánh lóa đèn thực tế** ở Scene 07 và **chuyển ảnh tổ hợp** ở Scene 13–14.
+
+### Phase 4 — Cập nhật Hard Harness v4.0 (`tests/`) & Nghiệm thu 100% PASS
+- Cập nhật `test_static_and_assets.py` (yêu cầu đủ **13 ảnh HD `>= 1024px`** + `scene-03-spin.mp4` + `scene-09-racket.mp4`) và `test_content_contracts.py` (bổ sung **`TM-CONTENT-08`: Zero Coded Figures** cấm `.mat-stack`, `drawVietnamNetwork`, `drawLightingAndAirflow`, `drawCourtGeometry`).
+- Chạy `python scripts/verify_gates.py` đạt PASS 100% trước khi bàn giao.

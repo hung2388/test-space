@@ -1,12 +1,30 @@
-# 06 — Verification & Hard Harness Specification (v5.1.0)
+# ShuttleSlot Flagship — Spec 06: Hard Harness Gates v4.0 (Zero Coded Figures)
 
-Mọi thay đổi chỉ được coi là hoàn tất khi vượt qua **100% các Gate tự động** trong `python scripts/verify_gates.py` và **Visual QA Gate**:
+> **Version:** 4.0.0  
+> **Depends on:** `specs/00-constitution.md` → `specs/05-implementation-plan.md`
 
-| Gate | Mã kiểm định | Tiêu chí bắt buộc PASS |
-| :--- | :--- | :--- |
-| **G1** | `TM-STATIC-01..04` | Đủ 100% file HTML/CSS/JS, 0 ảnh thiếu/nhỏ hơn `1024px`, 0 đường dẫn vỡ, 0 Three.js, tất cả ES modules pass `node --check`. |
-| **G1** | **`TM-STATIC-05` (MỚI v5.1)** | **CSS Token Integrity Check:** Quét toàn bộ `var(--...)` trong `base.css`, `layout.css`, `components.css`, `scenes.css` và xác nhận **100% biến đều được khai báo trong `tokens.css` (hoặc inline `--scene-vh` / `--mouse-x` / `--mouse-y`)**. Chặn vĩnh viễn lỗi gõ nhầm `--emerald`/`--lime`. |
-| **G2** | `TM-CONTENT-01..07` | Đúng 16 scenes (`#scene-01` → `#scene-16`), pacing `180vh ± 10%`, 0 từ IT, word budget đạt chuẩn, 0 slide bar, 0 resting blur (`BR-23`), 0 `alert/confirm/prompt`, 100% sự thật thương hiệu ShuttleSlot. |
-| **G2** | **`TM-CONTENT-08` (v5.1)** | **Zero Coded Figures:** 0 hộp CSS mô phỏng thảm, 0 lưới CSS giả lưới cầu lông (`s12-net-mesh`), 0 bản đồ vẽ tay; xác nhận có ảnh thật cho S01, S12 (`net-edge-closeup.jpg`), S16 (`finale-hand-ready.jpg` & `finale-hand-grab.jpg`) và 0 biến `elastic-net` ở S02. |
-| **G3/G4** | `TM-RUNTIME-01` & `TM-PERF-01` | Toàn bộ route HTTP cục bộ trả `200 OK` đúng MIME; `DPR <= 2`, `visibilitychange` pause, `prefers-reduced-motion`, Trigger-X ngoài màn hình `-78vw`, Lenis `wheelMultiplier: 0.55`. |
-| **Visual QA** | `TM-VISUAL-01` | Mọi ảnh AI mới (`arena-panorama-branded.jpg`, `net-edge-closeup.jpg`) và mọi PNG cắt nền (`racket-lining.png`, `tube-g100.png`, `shuttle-clean.png`, `shoes-pro.png`, `towel-sport.png`) đã được mở kiểm tra trực quan bằng `read_file` đạt sạch 100%. |
+---
+
+## 1. Bốn Cổng Kiểm định Cứng (`G1` → `G4` · v4.0)
+
+| Gate | Tên cổng | Nội dung kiểm định v4.0 | Tiêu chí PASS |
+|---|---|---|---|
+| **G1** | **Static, 13 HD Assets & Syntax Gate** | Đủ 13 file code lõi, đủ **13 ảnh HD (`>= 1024px`)** gồm 05 ảnh mới thay figure code (`opening-arena-dark`, `scale-arena-hall`, `mat-footwork-macro`, `lighting-ceiling-real`, `finale-lit-court`), đủ `scene-03-spin.mp4` & `scene-09-racket.mp4`, 0 Three.js, 0 lỗi `node --check` | 100% `TM-STATIC-*` PASS |
+| **G2** | **Constitution, Zero-IT, Brevity & Zero Coded Figures Gate** | Đủ 16 Scene `170vh–195vh`, 0 từ IT, 0 slide bar, 0 resting blur, đạt ngân sách chữ tối giản, **VÀ `TM-CONTENT-08` kiểm định tự động 0 figure code** (cấm `.mat-stack`, `.mat-layer`, `drawCourtGeometry`, `drawLightingAndAirflow`, `drawVietnamNetwork`) | 100% `TM-CONTENT-*` PASS |
+| **G3** | **Local HTTP & Runtime Contracts Gate** | Toàn bộ 28+ local HTTP routes (HTML, 5 CSS, 7 JS, 13 ảnh HD, 2+ MP4) trả `200 OK` đúng MIME type | 100% `TM-RUNTIME-*` PASS |
+| **G4** | **Performance & Cinema Continuity Audit** | DPI `<= 2`, pause khi ẩn tab, `prefers-reduced-motion`, Trigger-X phóng từ ngoài màn hình ở S03, mở màn bật đèn điện ảnh S01 nối liền S02, 0 file sửa trong repo `ShuttleSlot` (`CB-2`) | 100% `TM-PERF-*` & `CB-2` PASS |
+
+---
+
+## 2. Test Case Bổ Sung Cốt Lõi Của v4.0
+
+| Test ID | Spec Ref | Kiểm tra tự động | Kỳ vọng bắt buộc |
+|---|---|---|---|
+| `TM-STATIC-02b` | `02` §2.2 | Kiểm tra đủ **13 ảnh HD** trong `assets/images/` (mỗi ảnh `max(w, h) >= 1024px`) + `scene-03-spin.mp4` + `scene-09-racket.mp4` | 100% tồn tại, độ phân giải HD |
+| `TM-CONTENT-08` | `BR-24` (**Zero Coded Figures**) | Quét `index.html`, `scenes.css`, `canvas-engine.js` tìm các ký hiệu figure code đã bị loại bỏ (`mat-stack`, `mat-layer`, `drawCourtGeometry`, `drawLightingAndAirflow`, `drawVietnamNetwork`) | **0 kết quả khớp** |
+| `TM-CONTENT-09` | `BR-25` (**Cinema Opening**) | Xác minh `#scene-01` chứa ảnh điện ảnh `opening-arena-dark.jpg` (kèm `fetchpriority="high"`) và `#scene-16` chứa `finale-lit-court.jpg` | 100% khớp |
+
+---
+
+## 3. Circuit Breakers (`CB-1` – `CB-3`)
+Giữ nguyên 3 Circuit Breakers: **CB-1** (dừng sau 3 lần fail cùng lỗi), **CB-2** (cách ly tuyệt đối repo `ShuttleSlot`), **CB-3** (kiểm định trực quan 100% cả 05 ảnh mới trước khi đưa vào `index.html`).

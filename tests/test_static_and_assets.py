@@ -103,7 +103,7 @@ def main() -> None:
             fail(f"TM-STATIC-04 syntax error in {rel}:\n{proc.stderr}")
     print(f"[PASS] TM-STATIC-04: All {len(js_files)} ES modules passed `node --check`.")
 
-    # TM-STATIC-05 (v5.1): CSS Token Integrity — every var(--...) used must exist in tokens.css or allowed runtime vars
+    # TM-STATIC-05 (v4.0): CSS Token Integrity — every var(--...) used must exist in tokens.css or allowed runtime vars
     tokens_css = (ROOT / "assets/css/tokens.css").read_text(encoding="utf-8")
     defined_vars = set(re.findall(r"(--[a-zA-Z0-9_-]+)\s*:", tokens_css)) | {
         "--scene-vh",

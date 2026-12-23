@@ -1,57 +1,49 @@
-# 04 — Canvas, Continuous Camera, Physics Rally, Map & JS Architecture (v5.1.0)
+# ShuttleSlot Flagship — Spec 04: Pure-VFX Canvas & Sprite Architecture (v4.0)
 
-## 1. Canvas Engine (`assets/js/canvas-engine.js`) — 4 Chế Độ VFX Thuần Túy Cao Cấp
-*(Tuyệt đối KHÔNG còn `elastic-net` ở S02 theo chỉ đạo)*
-
-| Mode | Scene | Chi tiết kỹ thuật |
-| :--- | :--- | :--- |
-| **`volumetric-lights`** | `S01`, `S04`, `S16` | Chùm đèn sân vận động hình nón rọi từ trần xuống mặt sân; S01 hỗ trợ nhịp nháy công tắc *"cạch!"* lúc vào và tắt phụt về `0` ở cuối scene. |
-| **`smash-impact`** | `S03` | **Khôi phục 100% engine của `prototype.js`**: Mặt sân xanh 3D perspective phía dưới, 28 diagonal speed lines, 5 aerodynamic slipstream ribbons, 2 shock chevrons, impact flash + camera micro-shake + concentric shockwaves + 48 radial court sparks + rebound. |
-| **`net-rally`** | `S12` *(khi chưa có video Veo)* | Vẽ quả cầu lông ngỗng thật (`cutouts/shuttle-clean.png`) bay trên nền ảnh mép lưới thật (`net-edge-closeup.jpg`) trong chu kỳ **20 giây** theo 4 đường đạn đạo khí động học thật: **Phông cao (0–5s) → Smash cắm (5–9s) → Bỏ nhỏ sát lưới (9–15s) → Ve cầu ngang (15–20s)**, xoay đầu nút bần theo vector vận tốc `Math.atan2(vy, vx)` + motion-blur trail mượt. Tự tắt khi `scene-12-net-rally.mp4` kích hoạt. |
-| **`prestige-bokeh`** | `S15` | Hạt bokeh vàng kim / lục bảo nhẹ nhàng phía sau 4 thẻ Hội viên. |
-| **`none`** | `S02`, `S05–S11`, `S13`, `S14` | Canvas không vẽ gì (`clearRect` 1 lần, 0% overhead). |
+> **Version:** 4.0.0 *(Zero Coded Figures · Pure VFX Canvas Only)*  
+> **Depends on:** `specs/00-constitution.md` → `specs/03-scene-choreography-contracts.md`
 
 ---
 
-## 2. Lenis Scroll Tuning (`assets/js/main.js` — `BR-26`)
+## 1. Triết lý Tinh gọn `VfxArenaCanvas` (Chỉ vẽ VFX Ánh sáng & Tốc độ!)
+
+Để đảm bảo 100% không còn cảnh nào bị cảm giác "vẽ figure bằng code", `assets/js/canvas-engine.js` được rút gọn triệt để từ 8 mode xuống còn **04 mode VFX điện ảnh thuần túy** — mọi vật thể thật (sân, mặt thảm, trần đèn, tổ hợp, vợt, cầu) đều do **nhiếp ảnh HD / video sprite thật** đảm nhận:
+
+| # | Canvas Mode | Dùng ở Scene | Hiệu ứng VFX vẽ ở 60fps |
+|---:|---|---|---|
+| **1** | `volumetric-lights` | `S01`, `S04`, `S07`, `S11 (Đêm)`, `S16` | Chùm đèn sân khấu volumetric rọi chéo qua làn bụi sáng cực mịn (hỗ trợ bật/tắt quầng sáng đèn đỉnh đầu khi so sánh ở `S07`). |
+| **2** | `elastic-net` | `S02` | Dải dây lưới đàn hồi 40 nút vật lý ôm khít lên đúng mép lưới thật trong `hero-silhouette.jpg`. |
+| **3** | `smash-impact` | `S03` | 28 nét tốc độ 34° + 5 dải slipstream song song + 2 sóng nén khí + mặt sân 3D ẩn hiện lúc va chạm + chớp sáng, 3 vòng sóng & 48 tia bụi nổ dưới đầu bần của video sprite `scene-03-spin.mp4`. |
+| **4** | `prestige-bokeh` | `S15` | 34 hạt sáng bụi Emerald & Champagne Gold trôi chậm phía sau 4 tấm thẻ kim loại 3D. |
+
+**Các hàm bị XÓA VĨNH VIỄN khỏi `canvas-engine.js` trong v4.0:**
+- ~~`drawCourtGeometry()`~~ *(xóa sân wireframe code ở S01, S04, S16)*
+- ~~`drawLightingAndAirflow()`~~ *(xóa hộp sơ đồ kiến trúc sách giáo khoa ở S07)*
+- ~~`drawVietnamNetwork()`~~ *(xóa đường gấp khúc 10 điểm giả bản đồ VN ở S13–S14)*
+- ~~`drawLightArchitecturalGrid()`~~ *(xóa lưới ô vuông thừa trên nền ảnh thật)*
+
+---
+
+## 2. Cấu trúc Assets & Video Sprites (`assets/js/config.js`)
+
 ```js
-const lenis = new window.Lenis({
-  lerp: 0.08,
-  wheelMultiplier: 0.55,
-  touchMultiplier: 1.0,
-  smoothWheel: true,
-});
+export const VIDEO_SPRITES = {
+  s01Lights: 'assets/videos/scene-01-lights-on.mp4', // Tùy chọn (gen khi có token)
+  s03Spin: 'assets/videos/scene-03-spin.mp4',        // ĐÃ CÓ ✓
+  s06MatStep: 'assets/videos/scene-06-mat-step.mp4', // Tùy chọn nâng cao
+  s09Racket: 'assets/videos/scene-09-racket.mp4',    // ĐÃ CÓ ✓
+  s10Lounge: 'assets/videos/scene-10-lounge.mp4',    // Tùy chọn (gen khi có token)
+};
 ```
-- Giảm độ nhạy cuộn chuột từ `1.0` xuống **`0.55`**: mỗi cú lăn chuột di chuyển chắc, chậm rãi, không bị trôi vọt qua cảnh.
+
+- Mọi video sprite đều chạy qua `tryLoadLoopVideo()` (HEAD check im lặng) — có file thì tự bật mượt, chưa có file thì hiển thị ảnh HD gốc sắc nét 100%, tuyệt đối 0 lỗi Console.
+- Riêng `scene-01-lights-on.mp4` nếu có sẽ chạy ở chế độ **một lần bật sáng rồi giữ êm** (hoặc loop thở ánh sáng cực nhẹ) trong khung `<= 1280px` không upscale mờ.
 
 ---
 
-## 3. Single Continuous Camera Viewport Cho Cụm S05 → S06 → S07 → S08
-Để 4 scene kiến trúc nối liền như **một cú máy quay duy nhất (one-shot)** không bao giờ lộ đường cắt giữa các `<section>`:
-- Trong `index.html`, bọc 4 mốc scene `#scene-05`, `#scene-06`, `#scene-07`, `#scene-08` trong `<div class="arch-cinema-cluster" id="arch-cinema-cluster">`.
-- Đầu cluster có 1 `<div class="arch-camera-viewport">` đặt `position: sticky; top: 0; height: 100svh; z-index: 2; pointer-events: none;` chứa 3 lớp ảnh nối tiếp nhau:
-  1. `#arch-layer-arena` (`arena-panorama-branded.jpg` — dùng chung xuyên suốt **S05** và cú zoom mặt sân **S06**!).
-  2. `#arch-layer-lights` (`ceiling-lights-branded.jpg` + lớp mô phỏng chói `.s07-glare-sim` — trượt tilt-up từ trên xuống ở **S07**).
-  3. `#arch-layer-ac` (`arena-ac-system.jpg` — trượt pan ngang từ phải sang ở **S08**).
-- Các `<section class="scene" id="scene-05..08">` nằm bên trên (`z-index: 10`, `background: transparent`) chỉ đảm nhận mốc pacing (`180vh / 180vh / 180vh / 175vh`) và hiển thị lớp chữ / nút tương tác của từng scene!
-- **Kết quả:** Khi cuộn từ S05 sang S06, **chữ S05 tan biến còn bức ảnh nhà thi đấu đứng nguyên đó và zoom thẳng vào mặt sân trung tâm gần nhất** → sang S07 camera **ngẩng mượt lên dàn đèn trần** → sang S08 camera **quay ngang mượt sang khe điều hòa** — hoàn toàn liền mạch 60fps!
-
----
-
-## 4. Module Bản Đồ Thật (`assets/js/venue-map.js` — S14)
-- Tải `Leaflet 1.9.4` (CSS + JS CDN), tile `CartoDB Dark Matter`, `scrollWheelZoom: false`.
-- 3 Custom DivIcon Marker có vòng sonar Emerald + nhãn tên tổ hợp cố định:
-  - `1`: **ShuttleSlot Bách Khoa** (`[21.0055, 105.8431]`)
-  - `2`: **ShuttleSlot Cầu Giấy** (`[21.0362, 105.7906]`)
-  - `3`: **ShuttleSlot Phú Mỹ Hưng** (`[10.7295, 106.7218]`)
-- Thêm nút **`Toàn quốc`** (`fitBounds` bao trọn Hà Nội & TP.HCM) bên cạnh 3 nút chọn tổ hợp; click Pin trên bản đồ hoặc click nút đều đồng bộ `flyTo` mượt + đổi ảnh sân (cross-fade) + cập nhật hồ sơ & link đặt sân.
-
----
-
-## 5. Hand-Grab Racket CTA State Machine (`assets/js/interactions.js` — S16)
-- **Hover `#s16-cta-book`:** Thêm class `.is-hover-cta` lên `#s16-stage` (sáng nhẹ spotlight lên cán vợt + scale `1.018`).
-- **Click `#s16-cta-book`:**
-  1. Nếu `prefers-reduced-motion: reduce`: mở thẳng URL đặt sân.
-  2. Ngược lại: `e.preventDefault()`, khóa double-click, thêm class `.is-grabbing` lên `#s16-stage`.
-  3. Phát `scene-16-grab.mp4` (nếu có) hoặc cross-fade `finale-hand-ready.jpg` → `finale-hand-grab.jpg` (`180ms`) + zoom quyết đoán `1.055x` + xung sáng Emerald.
-  4. Đúng **`700ms`** sau: gọi `window.open(dest, '_blank', 'noopener,noreferrer')`, sau `450ms` trả trạng thái về nghỉ.
+## 3. Hợp đồng JS Modules Còn Lại
+Giữ nguyên kiến trúc sạch 7 ES Modules (`config.js`, `data-bridge.js`, `sprite-loader.js`, `canvas-engine.js`, `scroll-choreography.js`, `interactions.js`, `main.js`) với:
+- **Scene 06 (`interactions.js`):** Click/hover vào 3 điểm pin trên ảnh thật `mat-footwork-macro.jpg` đồng bộ highlight thẻ mô tả bên phải.
+- **Scene 07 (`interactions.js`):** Nút `Chuẩn ShuttleSlot` vs `Sân thường` điều khiển lớp **Lens Glare thật** trên ảnh trần `lighting-ceiling-real.jpg`.
+- **Scene 13 (`interactions.js` + `scroll-choreography.js`):** Chuyển mượt ảnh tổ hợp thật (`court-competition.jpg` ↔ `court-standard.jpg`) khi cuộn hoặc bấm tab `Bách Khoa` / `Cầu Giấy`.
+- **Partner Modal (`#partner-modal`):** Giữ nguyên inline validation 4 trường, 0 native browser dialogs.

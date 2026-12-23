@@ -1,55 +1,41 @@
-# ShuttleSlot Flagship Corporate Experience — Master Specification (v5.1.0)
+# SHUTTLESLOT FLAGSHIP BRAND EXPERIENCE — SPEC-DRIVEN DEVELOPMENT (SDD) INDEX
 
-> **Version:** `5.1.0 — Full-Depth Director's Cut (High-Craft Recovery & Complete Rewrite)`
-> **Workspace:** `d:\test\` *(Cô lập 100% khỏi `D:\2026.1\Database\Database_lab\ShuttleSlot`)*
-> **Trạng thái:** **`CHỜ USER DUYỆT SPEC`** — Chưa triển khai code cho đến khi bạn xác nhận toàn bộ thiết kế dưới đây.
-
----
-
-## 1. Tự Kiểm Điểm Các Lỗi Cần Triệt Tiêu Từ Bản Nháp Trước
-Trước khi bước sang bản triển khai mới, Spec v5.1 khóa cứng các lỗi đã gây suy giảm chất lượng trước đó:
-
-| # | Lỗi nghiêm trọng ở bản nháp trước | Biện pháp triệt tiêu bắt buộc trong Spec v5.1 |
-| :--- | :--- | :--- |
-| **1** | Gõ nhầm biến CSS (`--emerald`, `--lime` không tồn tại trong `tokens.css`) và cắt bỏ hơn 800 dòng CSS tinh xảo của v4.0 → mất màu thương hiệu & tụt độ hoàn thiện. | Khóa luật **`BR-31`**: Dùng 100% biến chuẩn trong `tokens.css` (`--accent-emerald`, `--accent-shuttle-lime`, `--tier-*-bg`, ...), giữ nguyên toàn bộ độ sâu ánh sáng, vignette, glassmorphism và typography của bản chuẩn. |
-| **2** | Dùng Python PIL vẽ 3 hộp chữ nhật đè lên trần `arena-panorama.jpg` → nhìn giả như dán sticker. | **XÓA NGAY** file vẽ bằng PIL. Khóa luật **`BR-30`**: Cấm tuyệt đối dùng code vẽ hộp/text dán lên ảnh chụp thật; `arena-panorama-branded.jpg` **bắt buộc** tạo bằng AI Image Edit thật, phối cảnh 1-point perspective và ánh sáng khớp trần nhà thi đấu. |
-| **3** | Phá hỏng hiệu ứng cú đập S03 đã duyệt ở prototype (mất mặt sân 3D perspective, mất 5 slipstream ribbons, 2 shock chevrons, 48 sparks). | Khôi phục **nguyên vẹn 100%** engine Canvas Smash của `prototype.js`, chỉ nâng cấp vị trí HUD (`426 KM/H` xuống Center-Bottom, `0.15s` đủ câu lên Top-Right, bỏ `5.0G` & `16 lông ngỗng`). |
-| **4** | Cắt nền PNG S10 bị trắng đặc lòng mặt lưới vợt, dính nền xám đáy ống cầu G100 và ăn mất nửa lông quả cầu. | Tách nền chuẩn Alpha-Matting: đục trong suốt **cả lòng mặt vợt** (hoặc dùng bản vợt có logo Li-Ning Axforce theo lựa chọn của bạn), cắt sát ống G100 sạch đáy, và tách quả cầu lông ngỗng nguyên vẹn không mẻ một sợi lông. |
-| **5** | Cú máy S05 → S06 → S07 → S08 bị cắt cụt (hard cut) giữa các `<section>` rời nhau. | Dùng kiến trúc **Single Continuous Camera Viewport** cho cụm 4 scene S05–S08: cùng một khung chiếu liên tục — chữ S05 tan → zoom thẳng xuống mặt sân gần nhất (S06) → ngẩng lên dàn đèn trần (S07) → pan ngang soi cửa gió điều hòa (S08). |
-| **6** | S12 dùng lưới CSS ô vuông `linear-gradient` + ảnh PNG trôi ngang cứng đờ. | Thay bằng nền **ảnh chụp thật cận mép lưới** (`net-edge-closeup.jpg`) + **Canvas Physics Rally 20 giây** (đúng quỹ đạo khí động học phông cao, smash, bỏ nhỏ, ve cầu — 0 người, 0 vợt) làm fallback cho video `scene-12-net-rally.mp4`. |
-| **7** | S15 thẻ hội viên làm thô, mất ánh kim & mất trích dẫn tay vợt; S16 chữ/CTA dễ đè lên vùng bàn tay và cây vợt. | Thiết kế lại 4 thẻ hội viên dạng **Portrait Metallic Cards** đầy đặn không trống trải (dùng đúng shader kim loại trong `tokens.css`) + giữ 3 trích dẫn tay vợt. Ở S16, đặt toàn bộ chữ & CTA vào khoảng tối phía trên để **lộ trọn 100% bàn tay & bộ vợt-cầu-khăn ở nửa dưới**. |
+> **Version:** 4.0.0 *(100% Photographic Cinema Continuity · Zero Coded Figures)*  
+> **Status:** `DRAFT v4.0 — CHỜ DUYỆT TRƯỚC KHI IMPLEMENT NÂNG CẤP`  
+> **Workspace:** `d:\test\`  
+> **Approved Cinema Gold Standard:** Scene 02 (*Nhịp thở*), Scene 03 (*Quả cầu 426 KM/H*), Scene 09 (*Vợt Carbon Studio*)  
+> **Reference Project (Read-Only):** `D:\2026.1\Database\Database_lab\ShuttleSlot`
 
 ---
 
-## 2. Bản Đồ Tổng Thể 16 Scene (`#scene-01` → `#scene-16`)
+## Bước Nhảy Chất Lượng Từ v3.0 → v4.0: Xóa Bỏ 100% "Figure Vẽ Bằng Code"
 
-| Scene | Độ dài | Theme | Tóm tắt đạo diễn & điểm nhấn v5.1 |
-| :--- | :--- | :--- | :--- |
-| **`#scene-01`** | `180vh` | `dark` | **Màn đen xì → *Cạch!* đèn rọi hình nón bật chiếu xuống sân thật (`court-competition.jpg`) → Chữ mới vào (bỏ *"nghi thức"*) → Cuối trang đèn tắt phụt chìm lại màn đen xì.** |
-| **`#scene-02`** | `185vh` | `dark` | **Từ màn đen cuối S01, ảnh `hero-silhouette.jpg` (đứng yên 100%, bỏ dây lưới interactive) nổi lên trước → Chữ *"Hơi thở của sự tập trung."* mới hiện sau.** |
-| **`#scene-03`** | `175vh` | `dark` | **Full Prototype 426 KM/H Smash VFX** · **`426 KM/H`** lớn ở **Center-Bottom** cực rõ · **`0.15 giây phản xạ`** viết đủ câu ở Top-Right · **Xóa** `5.0G` & `16 lông ngỗng`. |
-| **`#scene-04`** | `190vh` | `dark` | Quy mô thương hiệu trên nền **`arena-panorama-branded.jpg`** (ảnh cũ `arena-panorama.jpg` giữ nguyên gốc, bản edit AI treo thêm bạt logo SHUTTLESLOT trên trần). |
-| **`#scene-05`** | `180vh` | `light` | Toàn cảnh **`arena-panorama-branded.jpg`** mở full-bleed · **KHÔNG có animation out cho ảnh**, cuối scene **chỉ chữ tan biến** để nối liền vào S06. |
-| **`#scene-06`** | `180vh` | `light` | **Xóa ảnh S06 cũ.** Tiếp nối khung hình S05: Camera **zoom thẳng sâu vào mặt sân gần nhất ngay trước mặt** → hiện thông tin mặt sân chuẩn thi đấu quốc tế BWF. |
-| **`#scene-07`** | `180vh` | `light` | Tiếp nối góc đang cúi xuống sân ở S06: Camera **ngẩng lên trần** (`ceiling-lights-branded.jpg`) focus vào **hệ thống đèn LED chống chói** + thanh so sánh chói/chống chói. |
-| **`#scene-08`** | `175vh` | `light` | *(Tách mới)* Tiếp nối từ đèn ở S07: Camera **quay ngang (pan)** soi **hệ thống điều hòa không tạt gió** (`arena-ac-system.jpg`). |
-| **`#scene-09`** | `190vh` | `light` | *(Đẩy từ S08 cũ)* 3 hạng sân kèm Hotspot tương tác: **Standard Arena dùng luôn `arena-panorama-branded.jpg`**, VIP (`court-vip.jpg`), Competition (`court-competition.jpg`). |
-| **`#scene-10`** | `185vh` | `dark` | *(Đẩy từ S09 cũ)* **Cho thuê vợt, giày chính hãng.** **Text ở giữa**; trái & phải nổi **floating cutouts PNG** sắc nét: **Vợt Li-Ning Axforce**, **Giày đế gum**, **Ống cầu G100 + 3 quả cầu rơi ra ngoài**, **Khăn lau**. |
-| **`#scene-11`** | `180vh` | `light` | *(Đẩy từ S10 cũ)* **Quầy đồ uống & Máy bán hàng tự động** (`lounge-bar-vending.jpg` — nhân viên đứng pha chế như quán trà sữa + máy bán hàng tự động liền quầy). |
-| **`#scene-12`** | `185vh` | `dark` | *(Đẩy từ S11 cũ)* **Mép lưới POV · Cầu bay 20 giây đủ thể loại** (phông cao, smash, bỏ nhỏ, ve cầu — **0 người, 0 vợt**) + giảm độ nhạy cuộn toàn trang (`wheelMultiplier: 0.55`). |
-| **`#scene-13`** | `175vh` | `dark` | *(Đẩy từ S12 cũ)* Đổi copy mới đậm chất thể thao, ngắn gọn về đặt sân linh hoạt 30 phút, giữ sân cố định CLB, đổi giờ không phiền. |
-| **`#scene-14`** | `185vh` | `dark` | *(Gộp S13–S14 cũ)* **Bản đồ địa lý thật (Leaflet Dark)** có **3 Pin tọa độ phát sáng** + **Ảnh sân thật** + **Thông tin chi tiết từng tổ hợp** (Bách Khoa, Cầu Giấy, Phú Mỹ Hưng). |
-| **`#scene-15`** | `185vh` | `dark` | **Thiết kế lại 4 thẻ Hội viên kim loại đầy đặn** (Bronze / Silver / Gold / Platinum — không để khoảng trống) + 3 trích dẫn tay vợt thực tế. |
-| **`#scene-16`** | `180vh` | `dark` | **Bàn tay từ bóng tối nắm lấy vợt:** Bên phải bộ đồ từ S10 (vợt, ống cầu, cầu, khăn), bên trái bàn tay thò từ bóng tối ra sáng; **bấm *"Đặt sân ngay hôm nay"* → bàn tay nắm chặt vào vợt (~0.7s) rồi mới mở trang đặt sân.** |
+Sau khi chạy thực tế bản v3.0 và đối chiếu trực tiếp toàn bộ 16 Scene với **Scene 02 (Hơi thở)** và **Scene 03 (Quả cầu 426 KM/H)**, Spec v4.0 khóa cứng chuẩn điện ảnh đồng nhất trên **100% cả 16 Scene**:
+
+1. **Cấm tuyệt đối mọi hình vẽ sơ đồ/figure bằng code (`BR-24`):**
+   - **Xóa bỏ khung sân wireframe vẽ nét bằng code** ở **Scene 01, Scene 04, Scene 16** → thay bằng **ảnh điện ảnh nhà thi đấu thật độ phân giải cao** (đặc biệt **Scene 01 Mở đầu** dùng ảnh/video sân đấu tối bật sáng dàn đèn trần, nối liền mạch 100% vào không gian tối ánh Emerald của Scene 02!).
+   - **Xóa bỏ 3 hình chữ nhật CSS xếp nghiêng** ở **Scene 06** → thay bằng **ảnh macro nhiếp ảnh thể thao thật** cận cảnh bước chân giày đế gum đáp trên mặt thảm PVC xanh vân tinh thể + 3 điểm chú thích gọn ngay trên ảnh thật.
+   - **Xóa bỏ sơ đồ hộp kiến trúc vẽ bằng code** ở **Scene 07** → thay bằng **ảnh kiến trúc ngước trần thật** của nhà thi đấu đèn hành lang 45° + lớp tia sáng dịu/luồng gió mượt phủ lên ảnh thật.
+   - **Xóa bỏ đường cong S-curve 10 điểm vẽ bằng code** ở **Scene 13–14** → thay bằng **ảnh không gian tổ hợp thật** kèm lớp định vị tọa độ tối giản sang trọng.
+   - **Scene 11 (05:00 — 23:00)** & **Scene 12 (Hiếu khách)** & **Scene 15 (Hội viên)**: tất cả đều đặt trên nền **nhiếp ảnh sân đấu thực tế chuyển ánh sáng Ngày → Hoàng hôn → Đêm** thay vì nền màu trơn đơn điệu!
+2. **Vai trò duy nhất của Canvas 60fps (Thuần VFX Ánh sáng & Tốc độ):**
+   - Chỉ vẽ hiệu ứng điện ảnh không thể chụp tĩnh: **chùm đèn volumetric bật sáng (S01, S16)**, **dải lưới đàn hồi 40 nút khớp vào lưới thật (S02)**, **28 nét tốc độ 34° + 5 dải slipstream + 2 sóng nén khí + chớp/sóng/48 tia bụi va chạm quanh quả cầu thật (S03)**, và **hạt bụi sáng nhẹ (S15)**.
+3. **Đồng bộ Tuyệt đối 13 Ảnh Nghệ thuật HD + 04–05 Video Sprite ngắn:**
+   - Đã có sẵn **08 ảnh HD** + **02 Video Sprite đã xong (`scene-03-spin.mp4` ✓, `scene-09-racket.mp4` ✓)**.
+   - Bổ sung **05 ảnh điện ảnh HD mới** (Agent tạo bằng Nano Banana) để xóa sạch 100% figure code ở `S01, S04, S06, S07, S16`.
+   - Cập nhật [07-video-sprite-production-guide.md](./specs/07-video-sprite-production-guide.md) bổ sung hướng dẫn gen **Video Mở Đầu (`scene-01-lights-on.mp4`)** khi bạn nạp lại token.
 
 ---
 
-## 3. Bộ Tài Liệu Spec v5.1 Chi Tiết
-1. [`specs/00-constitution.md`](specs/00-constitution.md) — Hiến pháp bất biến dự án.
-2. [`specs/01-brand-and-experience-rules.md`](specs/01-brand-and-experience-rules.md) — Toàn bộ luật thương hiệu & kỹ thuật (`BR-01` → `BR-31`).
-3. [`specs/02-design-system-and-assets.md`](specs/02-design-system-and-assets.md) — Bảng Audit thực tế từng ảnh/PNG & quy chuẩn tài nguyên v5.1.
-4. [`specs/03-scene-choreography-contracts.md`](specs/03-scene-choreography-contracts.md) — Kịch bản đạo diễn cực chi tiết 16 scene (Copy, Layout, Timeline, Camera).
-5. [`specs/04-canvas-and-js-architecture.md`](specs/04-canvas-and-js-architecture.md) — Kiến trúc JS/Canvas/Single Camera Viewport/Physics Rally/Leaflet Map/Hand-Grab CTA.
-6. [`specs/05-implementation-plan.md`](specs/05-implementation-plan.md) — Lộ trình triển khai 4 Phase có Cổng kiểm tra trực quan bằng mắt (`Visual QA Gate`).
-7. [`specs/06-verification-harness.md`](specs/06-verification-harness.md) — Bộ kiểm định tự động Hard Harness (`G1`–`G4`).
-8. [`specs/07-video-sprite-production-guide.md`](specs/07-video-sprite-production-guide.md) — Bộ Prompt chuẩn để tạo ảnh AI-edit bạt trần, ảnh mép lưới thật, và video Veo 20s / Hand-Grab.
+## Bộ Tài liệu Đặc tả Hoàn chỉnh v4.0 (`specs/00` → `specs/07`)
+
+| Tài liệu | Tiêu đề | Nội dung cốt lõi v4.0 |
+|---|---|---|
+| [00-constitution.md](./specs/00-constitution.md) | **Project Constitution (v4.0)** | 9 Luật cứng — bổ sung Luật #9 **Zero Coded Figures (100% Photographic Cinema Universe)** |
+| [01-brand-and-experience-rules.md](./specs/01-brand-and-experience-rules.md) | **Brand Facts & 25 Experience Rules** | Bổ sung `BR-24` (cấm figure code) & `BR-25` (nối cảnh điện ảnh liền mạch `S01 → S02 → S03`) |
+| [02-design-system-and-assets.md](./specs/02-design-system-and-assets.md) | **Design System & 13 HD Photos Registry** | Brief chi tiết **05 ảnh điện ảnh mới** (`opening-arena-dark`, `scale-arena-hall`, `mat-footwork-macro`, `lighting-ceiling-real`, `finale-lit-court`) + 08 ảnh đã có |
+| [03-scene-choreography-contracts.md](./specs/03-scene-choreography-contracts.md) | **16-Scene Cinema Contracts (v4.0)** | Đạo diễn lại toàn bộ `S01, S04, S06, S07, S11, S12, S13, S14, S15, S16` đồng chuẩn điện ảnh với `S02` & `S03` |
+| [04-canvas-and-js-architecture.md](./specs/04-canvas-and-js-architecture.md) | **Pure-VFX Canvas & Sprite Architecture** | Tinh gọn `canvas-engine.js` chỉ còn **4 mode VFX thuần túy** (bỏ toàn bộ hàm vẽ hộp/sơ đồ/bản đồ giả) |
+| [05-implementation-plan.md](./specs/05-implementation-plan.md) | **Phased Upgrade Plan (v4.0)** | Kế hoạch 4 bước sinh 05 ảnh mới → nâng cấp HTML/CSS/JS → kiểm định `G1`–`G4` |
+| [06-verification-harness.md](./specs/06-verification-harness.md) | **Hard Harness Gates (`G1`–`G4`) v4.0** | Thêm test tự động xác minh đủ **13 ảnh HD**, **0 figure code**, **0 wireframe court / CSS mat box / coded map** |
+| [07-video-sprite-production-guide.md](./specs/07-video-sprite-production-guide.md) | **Video Sprite Production Guide (v4.0)** | Danh sách cập nhật các video bạn gen khi có token (nổi bật nhất: **`scene-01-lights-on.mp4` Mở đầu bật đèn sân** + `scene-10-lounge.mp4`) |
