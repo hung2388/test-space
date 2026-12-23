@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShuttleSlot — VFX Sprite Compositing Prototype (Scene 02 &amp; Scene 03)</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/prototype.css">
+</head>
+<body>
+  <!-- Living 60fps Canvas: 3D Perspective Emerald Court Floor · Spring Net · Smash Impact Flash & Shockwaves -->
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Persistent Brand Header (Zero Slide Bar) -->
+  <header id="site-header" data-theme="dark">
+    <a href="#scene-02" class="brand-mark" aria-label="ShuttleSlot">
+      <span class="brand-mark__court" aria-hidden="true"></span>
+      <span class="brand-mark__text">SHUTTLESLOT</span>
+    </a>
+
+    <div class="header-telemetry" aria-hidden="true">
+      <span class="header-telemetry__dot"></span>
+      <span id="header-scene-readout">02 · TRƯỚC LƯỢT GIAO CẦU</span>
+    </div>
+
+    <a href="http://127.0.0.1:8000/booking.html" target="_blank" rel="noopener noreferrer" class="header-cta btn-magnetic">
+      <span>Đặt sân ngay</span>
+      <span class="header-cta__arrow" aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="film-root">
+    <!-- ===================================================================
+         SCENE 02 — KHOẢNG LẶNG TRƯỚC LÚC PHÁT CẦU (185vh)
+         Uses `assets/videos/scene-02-breath.mp4` (subtle living breath loop from hero-silhouette.jpg)
+         with automatic fallback to `hero-silhouette.jpg` + subtle living breath scale
+         =================================================================== -->
+    <section
+      class="scene scene--02"
+      id="scene-02"
+      data-scene="2"
+      data-theme="dark"
+      data-vh="185"
+      style="--scene-vh: 185;"
+    >
+      <div class="scene__stage">
+        <div class="s02-media" id="s02-media" aria-hidden="true">
+          <!-- Short Living-Portrait Video Loop (auto-enabled when scene-02-breath.mp4 exists) -->
+          <video
+            id="s02-breath-video"
+            class="s02-breath-video"
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+
+          <!-- Masterpiece Reference Photograph Fallback -->
+          <div class="s02-breath-wrap" id="s02-still-wrap">
+            <img
+              id="s02-bg-img"
+              src="assets/images/hero-silhouette.jpg"
+              alt="Vận động viên cầu lông giữ nhịp thở tĩnh lặng trước lượt giao cầu"
+              width="1408"
+              height="768"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </div>
+
+          <div class="s02-media__scrim"></div>
+          <div class="s02-media__beam" id="s02-beam"></div>
+        </div>
+
+        <div class="s02-net-marker" id="s02-net-marker" aria-hidden="true">
+          <span class="s02-net-marker__label">1.524M NET HEIGHT</span>
+        </div>
+
+        <!-- Ultra-Minimal Copy (2 crisp punchy lines) -->
+        <div class="scene__container s02-content">
+          <div class="s02-copy" id="s02-copy">
+            <p class="t-eyebrow s02-eyebrow">02 / TRƯỚC LƯỢT GIAO CẦU</p>
+            <h1 class="t-hero s02-manifesto" id="s02-manifesto">
+              Hai giây tĩnh lặng. Trước khi đường cầu bùng nổ.
+            </h1>
+          </div>
+        </div>
+
+        <div class="scroll-cue" id="s02-scroll-cue" aria-hidden="true">
+          <span class="scroll-cue__text">CUỘN XUỐNG</span>
+          <span class="scroll-cue__line"><span class="scroll-cue__drop"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCENE 03 — QUẢ CẦU XOÁY KHÔNG NỀN ĐẬP CẮM SÂN · 426 KM/H (175vh)
+         Composites `assets/videos/scene-03-spin.mp4` (pure #000000 spinning shuttle sprite)
+         via `mix-blend-mode: lighten` so it floats 100% background-free, driven by
+         code along a steep 34° smash trajectory straight into the 3D emerald court mat!
+         =================================================================== -->
+    <section
+      class="scene scene--03"
+      id="scene-03"
+      data-scene="3"
+      data-theme="dark"
+      data-vh="175"
+      style="--scene-vh: 175;"
+    >
+      <div class="scene__stage">
+        <!-- Clean Giant Speed Telemetry & Context Flanking the Smash Path -->
+        <div class="scene__container s03-corner-hud" id="s03-corner-hud">
+          <div class="s03-context-left">
+            <p class="t-eyebrow">03 / MÔN THỂ THAO DÙNG VỢT NHANH NHẤT HÀNH TINH</p>
+            <h2 class="s03-context-title">
+              Cú đập chạm đỉnh <span class="is-lime">426 km/h</span> — nhanh hơn cả xe đua F1.
+            </h2>
+          </div>
+
+          <div class="s03-speed-card">
+            <div class="s03-speed-row">
+              <span class="s03-speed-num" id="s03-speed-num">426</span>
+              <span class="s03-speed-unit">KM/H</span>
+            </div>
+            <span class="s03-speed-sub">VẬN TỐC CÚ ĐẬP CẮM SÂN</span>
+          </div>
+        </div>
+
+        <!-- Background-Free Spinning Real Shuttlecock Sprite Stage -->
+        <div class="s03-shuttle-stage" id="s03-shuttle-stage">
+          <div class="s03-shuttle-wrap" id="s03-shuttle">
+            <!-- Isolated Pure-Black Spinning Video Sprite (auto-activates when scene-03-spin.mp4 exists) -->
+            <video
+              id="s03-spin-video"
+              class="s03-spin-video"
+              muted
+              loop
+              playsinline
+              preload="auto"
+            ></video>
+
+            <!-- Masterpiece Shuttlecock Macro Fallback -->
+            <img
+              id="s03-still-img"
+              src="assets/images/shuttle-macro.jpg"
+              alt="Quả cầu lông ngỗng thật đang lao cắm xuống mặt sân"
+              width="1408"
+              height="768"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </div>
+        </div>
+
+        <!-- Ultra-Minimal Bottom Impact Telemetry -->
+        <div class="scene__container s03-specs" aria-label="Thông số cú đập">
+          <div class="s03-spec" id="s03-stat-1">
+            <span class="s03-spec__val">5.0G</span>
+            <span class="s03-spec__lbl">TỰ NHIÊN</span>
+          </div>
+          <div class="s03-spec" id="s03-stat-2">
+            <span class="s03-spec__val">16</span>
+            <span class="s03-spec__lbl">LÔNG NGỖNG</span>
+          </div>
+          <div class="s03-spec" id="s03-stat-3">
+            <span class="s03-spec__val">0.15S</span>
+            <span class="s03-spec__lbl">PHẢN XẠ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proto-outro" id="proto-outro">
+      <div class="scene__container proto-outro__inner">
+        <p class="t-eyebrow" id="proto-mode-badge">VFX SPRITE ENGINE · SẴN SÀNG GHÉP SCENE-02-BREATH &amp; SCENE-03-SPIN</p>
+        <button type="button" class="btn-outline-pill btn-magnetic" id="btn-rewind-top">
+          <span>↑ Trở lại đầu Scene 02</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="assets/js/prototype.js"></script>
+</body>
+</html>

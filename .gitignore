@@ -1,0 +1,9 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local manual scratch / browser dumps
+4.0 attemp 01/
+.DS_Store
+Thumbs.db

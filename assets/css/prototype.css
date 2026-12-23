@@ -1,0 +1,577 @@
+/* ==========================================================================
+   ShuttleSlot Flagship — VFX Sprite Compositing Prototype Styling
+   Short Living-Breath Cinemagraph (S02) + Background-Free Spinning Sprite (S03)
+   ========================================================================== */
+
+#stage-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+}
+
+/* === MINIMAL PERSISTENT HEADER === */
+#site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: var(--z-header);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 var(--gutter-x);
+  background: rgba(5, 8, 15, 0.34);
+  border-bottom: 1px solid rgba(248, 250, 252, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  justify-self: start;
+}
+
+.brand-mark__court {
+  width: 22px;
+  height: 14px;
+  border: 1.5px solid var(--accent-emerald);
+  border-radius: 2px;
+  position: relative;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+}
+
+.brand-mark__court::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(248, 250, 252, 0.72);
+  transform: translateX(-50%);
+}
+
+.brand-mark__text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  color: var(--text-dark-primary);
+}
+
+.header-telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-dark-secondary);
+  white-space: nowrap;
+}
+
+.header-telemetry__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 10px var(--accent-emerald);
+}
+
+.header-cta {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-dark-primary);
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.48);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.header-cta:hover {
+  background: rgba(16, 185, 129, 0.30);
+  border-color: var(--accent-emerald-bright);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.30);
+}
+
+/* === SCENE ARCHITECTURE === */
+main#film-root {
+  position: relative;
+  z-index: 10;
+}
+
+.scene {
+  position: relative;
+  height: calc(var(--scene-vh, 180) * 1vh);
+}
+
+.scene__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #05080f;
+}
+
+.scene__container {
+  position: relative;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter-x);
+  z-index: 20;
+}
+
+/* ==========================================================================
+   SCENE 02 — LIVING BREATH CINEMAGRAPH (Short Loop + Subtle Rack Focus)
+   ========================================================================== */
+.s02-media {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  background: #05080f;
+}
+
+.s02-breath-video {
+  position: absolute;
+  /* Lock <= native 1280x720 (ZERO upscaling!) with clean flush right alignment */
+  width: min(1280px, 100vw);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  right: 0;
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  object-fit: cover;
+  display: none;
+  /* Feather left/top/bottom edges seamlessly into #05080F obsidian backdrop */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 18%, #000 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+  will-change: transform, opacity;
+}
+
+.scene--02.has-breath-video .s02-breath-video {
+  display: block;
+}
+
+.scene--02.has-breath-video #s02-still-wrap {
+  display: none;
+}
+
+.s02-breath-wrap {
+  width: 100%;
+  height: 100%;
+  transform-origin: 70% 48%;
+  animation: athleteBreath 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes athleteBreath {
+  0%, 100% { transform: scale(1) translateY(0px); }
+  50% { transform: scale(1.016) translateY(-4px); }
+}
+
+#s02-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 45%;
+  transform-origin: 70% 46%;
+  will-change: transform, opacity, filter;
+  opacity: 0.85;
+}
+
+.js-motion-ready #s02-bg-img,
+.js-motion-ready .s02-breath-video {
+  opacity: 1;
+  filter: none;
+}
+
+.s02-media__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 8, 15, 0.84) 0%, rgba(5, 8, 15, 0.36) 40%, transparent 66%),
+    linear-gradient(180deg, rgba(5, 8, 15, 0.50) 0%, transparent 22%, transparent 76%, rgba(5, 8, 15, 0.92) 100%);
+}
+
+.s02-media__beam {
+  position: absolute;
+  top: -12%;
+  right: 8%;
+  width: 48vw;
+  height: 76vh;
+  background: radial-gradient(ellipse at 55% 20%, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.04) 44%, transparent 72%);
+  filter: blur(24px);
+  opacity: 0.45;
+  will-change: transform, opacity;
+}
+
+.s02-net-marker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  z-index: 22;
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--gutter-x);
+}
+
+.s02-net-marker__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: rgba(248, 250, 252, 0.50);
+  transform: translateY(-18px);
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(5, 8, 15, 0.55);
+  border: 1px solid rgba(248, 250, 252, 0.08);
+}
+
+.s02-content {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: var(--header-h);
+}
+
+.s02-copy {
+  max-width: min(520px, 46vw);
+  will-change: transform, opacity;
+}
+
+.s02-eyebrow {
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.s02-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--accent-emerald);
+}
+
+.s02-manifesto {
+  font-size: clamp(2.0rem, 4.1vw, 3.85rem);
+  line-height: 1.08;
+  color: var(--text-dark-primary);
+  text-shadow: 0 6px 32px rgba(5, 8, 15, 0.85);
+}
+
+.s02-manifesto .word-token {
+  display: inline-block;
+  will-change: opacity, transform;
+}
+
+.js-motion-ready .s02-manifesto .word-token {
+  opacity: 0.42;
+  transform: translateY(6px);
+}
+
+.s02-manifesto .word-token.is-emerald {
+  color: var(--accent-emerald-bright);
+  text-shadow: 0 0 28px rgba(16, 185, 129, 0.55);
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.scroll-cue__text {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgba(248, 250, 252, 0.64);
+}
+
+.scroll-cue__line {
+  width: 1px;
+  height: 38px;
+  background: rgba(248, 250, 252, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-cue__drop {
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 1px;
+  height: 16px;
+  background: linear-gradient(to bottom, transparent, var(--accent-emerald-bright));
+  animation: scrollDrop 2.0s var(--ease-shuttle) infinite;
+}
+
+@keyframes scrollDrop {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(52px); opacity: 0; }
+}
+
+/* ==========================================================================
+   SCENE 03 — BACKGROUND-FREE SPINNING SHUTTLECOCK VIDEO SPRITE SMASH
+   ========================================================================== */
+.s03-corner-hud {
+  position: absolute;
+  top: calc(var(--header-h) + 28px);
+  left: 0;
+  right: 0;
+  z-index: 22;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.s03-context-left {
+  max-width: min(460px, 44vw);
+}
+
+.s03-context-title {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--text-dark-primary);
+  text-shadow: 0 6px 26px rgba(5, 8, 15, 0.88);
+}
+
+.s03-context-title .is-lime {
+  color: var(--accent-shuttle-lime);
+}
+
+.s03-speed-card {
+  text-align: right;
+  will-change: transform, opacity;
+  padding-top: 4px;
+}
+
+.s03-speed-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.s03-speed-num {
+  font-family: var(--font-mono);
+  font-size: clamp(4.8rem, 11.2vw, 10.2rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  background: linear-gradient(180deg, #ffffff 0%, #d9f99d 48%, #10b981 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 12px 38px rgba(16, 185, 129, 0.35));
+}
+
+.s03-speed-unit {
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: rgba(217, 249, 157, 0.92);
+}
+
+.s03-speed-sub {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgba(248, 250, 252, 0.56);
+}
+
+/* Background-Free Video Sprite Compositing Container */
+.s03-shuttle-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 15; /* Floats cleanly over the 3D perspective emerald court floor on Canvas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.s03-shuttle-wrap {
+  width: min(50vw, 620px);
+  aspect-ratio: 16 / 9;
+  position: relative;
+  will-change: transform, opacity;
+  /* Pure #000000 void melts 100% transparently into dark arena -> TRUE BACKGROUND-FREE SPRITE! */
+  mix-blend-mode: lighten;
+}
+
+.s03-spin-video,
+#s03-still-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Tight elliptical feather mask around centered shuttlecock -> 100% clean transparent sprite */
+  -webkit-mask-image: radial-gradient(ellipse 43% 47% at 50% 50%, #000 72%, transparent 98%);
+  mask-image: radial-gradient(ellipse 43% 47% at 50% 50%, #000 72%, transparent 98%);
+  filter: contrast(1.16) brightness(1.06);
+}
+
+.s03-spin-video {
+  display: none;
+}
+
+.scene--03.has-spin-video .s03-spin-video {
+  display: block;
+}
+
+.scene--03.has-spin-video #s03-still-img {
+  display: none;
+}
+
+.s03-specs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 42px;
+  z-index: 22;
+  display: flex;
+  justify-content: center;
+  gap: clamp(32px, 7vw, 108px);
+  pointer-events: none;
+}
+
+.s03-spec {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  will-change: transform, opacity;
+  text-shadow: 0 4px 20px rgba(5, 8, 15, 0.9);
+}
+
+.js-motion-ready .s03-spec {
+  opacity: 0;
+}
+
+.s03-spec__val {
+  font-family: var(--font-mono);
+  font-size: clamp(1.45rem, 2.4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-dark-primary);
+}
+
+.s03-spec__lbl {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--accent-emerald-bright);
+}
+
+/* === CLOSING STRIP === */
+.proto-outro {
+  position: relative;
+  z-index: 25;
+  min-height: 32svh;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(248, 250, 252, 0.08);
+  background: #05080f;
+  padding: 44px 0;
+}
+
+.proto-outro__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.btn-outline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(248, 250, 252, 0.22);
+  background: rgba(248, 250, 252, 0.04);
+  color: var(--text-dark-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-outline-pill:hover {
+  border-color: var(--accent-emerald-bright);
+  background: rgba(16, 185, 129, 0.16);
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.25);
+}
+
+@media (max-width: 900px) {
+  #site-header {
+    grid-template-columns: 1fr auto;
+  }
+  .header-telemetry {
+    display: none;
+  }
+  .s02-copy {
+    max-width: 100%;
+    margin-top: -18vh;
+  }
+  .s03-corner-hud {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .s03-context-left {
+    max-width: 100%;
+  }
+  .s03-speed-card {
+    text-align: left;
+  }
+  .s03-shuttle-wrap {
+    width: 84vw;
+  }
+}

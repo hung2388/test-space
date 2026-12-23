@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShuttleSlot — Chuỗi Tổ Hợp Sân Cầu Lông Chuẩn Thi Đấu</title>
+  <meta name="description" content="ShuttleSlot kiến tạo chuẩn mực mới cho chuỗi tổ hợp sân cầu lông trong nhà chuẩn thi đấu tại Hà Nội và TP. Hồ Chí Minh.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/scenes.css">
+</head>
+<body>
+  <!-- Single Persistent 60fps Pure-VFX Stage (Volumetric Lights · Elastic Net · 426 KM/H Smash · Bokeh) -->
+  <canvas id="stage-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <!-- Adaptive Persistent Header (Zero Slide Bar) -->
+  <header id="site-header" data-theme="dark">
+    <a href="#scene-01" class="brand-mark" data-scroll-target="#scene-01" aria-label="ShuttleSlot Trang chủ">
+      <span class="brand-mark__court" aria-hidden="true"></span>
+      <span class="brand-mark__text">SHUTTLESLOT</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Điều hướng chính">
+      <a href="#scene-02" class="header-nav__link" data-scroll-target="#scene-02" data-nav-group="spirit">Tinh thần</a>
+      <a href="#scene-05" class="header-nav__link" data-scroll-target="#scene-05" data-nav-group="arena">Không gian</a>
+      <a href="#scene-09" class="header-nav__link" data-scroll-target="#scene-09" data-nav-group="gear">Dụng cụ</a>
+      <a href="#scene-13" class="header-nav__link" data-scroll-target="#scene-13" data-nav-group="network">Tổ hợp</a>
+    </nav>
+
+    <a href="http://127.0.0.1:8000/booking.html" data-app-href="/booking.html" target="_blank" rel="noopener noreferrer" class="header-cta btn-magnetic">
+      <span>Đặt sân ngay</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="film-root">
+    <!-- ===================================================================
+         CHƯƠNG I — ĐÁNH THỨC SÂN ĐẤU (Obsidian Cinema · S01 – S04)
+         =================================================================== -->
+
+    <!-- SCENE 01 — MÀN XUẤT HIỆN MỞ ĐẦU ĐIỆN ẢNH (180vh · Baseline · Zero Coded Figures) -->
+    <section class="scene scene--01" id="scene-01" data-scene="1" data-theme="dark" data-vh="180" data-motion="trigger-x" data-canvas-mode="volumetric-lights" style="--scene-vh: 180;">
+      <div class="scene__stage">
+        <div class="cinema-bg s01-bg" id="s01-bg" aria-hidden="true">
+          <video id="s01-lights-video" class="cinema-bg__video" muted loop playsinline preload="auto"></video>
+          <img
+            id="s01-bg-img"
+            class="cinema-bg__img"
+            src="assets/images/court-competition.jpg"
+            alt="Nhà thi đấu cầu lông tối sáng đèn ShuttleSlot"
+            width="1408"
+            height="768"
+            decoding="async"
+            fetchpriority="high"
+          >
+          <div class="s01-bg__veil" id="s01-bg-veil"></div>
+          <div class="s01-bg__scrim"></div>
+        </div>
+
+        <div class="scene__container s01-wrap">
+          <p class="t-eyebrow s01-eyebrow" id="s01-eyebrow">SHUTTLESLOT · CHAMPIONSHIP BADMINTON</p>
+          <h1 class="t-hero s01-hero">
+            <span class="s01-line" id="s01-h1-line1">CẦU LÔNG LÀ</span>
+            <span class="s01-line is-emerald" id="s01-h1-line2">MỘT NGHI THỨC.</span>
+          </h1>
+          <p class="s01-dim-spec" id="s01-dim-spec">13.40M × 6.10M · HÀ NỘI &amp; TP. HỒ CHÍ MINH</p>
+        </div>
+
+        <div class="scroll-cue" id="s01-scroll-cue" aria-hidden="true">
+          <span class="scroll-cue__text">CUỘN XUỐNG</span>
+          <span class="scroll-cue__line"><span class="scroll-cue__drop"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 02 — TRƯỚC LƯỢT GIAO CẦU (185vh · Approved Gold Standard) -->
+    <section class="scene scene--02" id="scene-02" data-scene="2" data-theme="dark" data-vh="185" data-motion="scrub" data-canvas-mode="elastic-net" style="--scene-vh: 185;">
+      <div class="scene__stage">
+        <div class="s02-media" id="s02-media" aria-hidden="true">
+          <div class="s02-breath-wrap">
+            <img
+              id="s02-bg-img"
+              src="assets/images/hero-silhouette.jpg"
+              alt="Vận động viên cầu lông giữ nhịp thở tĩnh lặng trước lượt giao cầu"
+              width="1408"
+              height="768"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </div>
+          <div class="s02-media__scrim"></div>
+          <div class="s02-media__beam" id="s02-beam"></div>
+        </div>
+
+        <div class="s02-net-marker" id="s02-net-marker" aria-hidden="true">
+          <span class="s02-net-marker__label">1.524M NET HEIGHT</span>
+        </div>
+
+        <div class="scene__container s02-content">
+          <div class="s02-copy" id="s02-copy">
+            <p class="t-eyebrow s02-eyebrow">02 / TRƯỚC LƯỢT GIAO CẦU</p>
+            <h2 class="t-hero s02-manifesto" id="s02-manifesto">
+              Hai giây tĩnh lặng. Trước khi đường cầu bùng nổ.
+            </h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 03 — CÚ ĐẬP CẮM SÂN 426 KM/H (175vh · Approved Gold Standard) -->
+    <section class="scene scene--03" id="scene-03" data-scene="3" data-theme="dark" data-vh="175" data-motion="trigger-x" data-canvas-mode="smash-impact" style="--scene-vh: 175;">
+      <div class="scene__stage">
+        <div class="scene__container s03-corner-hud" id="s03-corner-hud">
+          <div class="s03-context-left">
+            <p class="t-eyebrow">03 / MÔN THỂ THAO DÙNG VỢT NHANH NHẤT HÀNH TINH</p>
+            <h2 class="t-context s03-context-title">
+              Cú đập chạm đỉnh <span class="is-lime">426 km/h</span> — nhanh hơn cả xe đua F1.
+            </h2>
+          </div>
+
+          <div class="s03-speed-card">
+            <div class="s03-speed-row">
+              <span class="t-giant-telemetry s03-speed-num" id="s03-speed-num">426</span>
+              <span class="s03-speed-unit">KM/H</span>
+            </div>
+            <span class="s03-speed-sub">VẬN TỐC CÚ ĐẬP CẮM SÂN</span>
+          </div>
+        </div>
+
+        <div class="s03-shuttle-stage" id="s03-shuttle-stage">
+          <div class="s03-shuttle-wrap vfx-sprite-wrap" id="s03-shuttle">
+            <video id="s03-spin-video" class="s03-spin-video vfx-sprite-video" muted loop playsinline preload="auto"></video>
+            <img
+              id="s03-still-img"
+              src="assets/images/shuttle-macro.jpg"
+              alt="Quả cầu lông ngỗng thật lao cắm xuống mặt sân"
+              width="1408"
+              height="768"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </div>
+        </div>
+
+        <div class="scene__container s03-specs" aria-label="Thông số cú đập">
+          <div class="s03-spec" id="s03-stat-1">
+            <span class="t-metric">5.0G</span>
+            <span class="s03-spec__lbl">TỰ NHIÊN</span>
+          </div>
+          <div class="s03-spec" id="s03-stat-2">
+            <span class="t-metric">16</span>
+            <span class="s03-spec__lbl">LÔNG NGỖNG</span>
+          </div>
+          <div class="s03-spec" id="s03-stat-3">
+            <span class="t-metric">0.15S</span>
+            <span class="s03-spec__lbl">PHẢN XẠ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 04 — QUY MÔ THƯƠNG HIỆU TRÊN NỀN KIẾN TRÚC THẬT (190vh) -->
+    <section class="scene scene--04" id="scene-04" data-scene="4" data-theme="dark" data-vh="190" data-motion="scrub" data-canvas-mode="volumetric-lights" style="--scene-vh: 190;">
+      <div class="scene__stage">
+        <div class="cinema-bg s04-bg" aria-hidden="true">
+          <img class="cinema-bg__img" id="s04-bg-img" src="assets/images/arena-panorama.jpg" alt="" width="1408" height="768" decoding="async">
+          <div class="s04-bg__scrim"></div>
+        </div>
+
+        <div class="scene__container s04-wrap">
+          <div class="s04-head" id="s04-head">
+            <p class="t-eyebrow">04 / QUY MÔ THƯƠNG HIỆU</p>
+            <h2 class="t-headline s04-headline">Những thánh đường cầu lông chuẩn thi đấu.</h2>
+          </div>
+
+          <div class="s04-rule" id="s04-rule" aria-hidden="true"></div>
+
+          <div class="s04-metrics">
+            <div class="s04-metric" id="s04-metric-1">
+              <span class="t-giant-telemetry s04-num" data-live-branches>03</span>
+              <span class="s04-lbl">TỔ HỢP HÀ NỘI &amp; TP.HCM</span>
+            </div>
+            <div class="s04-metric" id="s04-metric-2">
+              <span class="t-giant-telemetry s04-num" data-live-courts>20</span>
+              <span class="s04-lbl">SÂN TRONG NHÀ CHUẨN</span>
+            </div>
+            <div class="s04-metric" id="s04-metric-3">
+              <span class="t-giant-telemetry s04-num">18H</span>
+              <span class="s04-lbl">ĐỎ ĐÈN 05:00 — 23:00</span>
+            </div>
+            <div class="s04-metric" id="s04-metric-4">
+              <span class="t-giant-telemetry s04-num is-lime" data-live-rating>4.9★</span>
+              <span class="s04-lbl">CỘNG ĐỒNG TAY VỢT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHƯƠNG II — KIẾN TRÚC & KHOA HỌC KHÔNG GIAN (Daylight · S05 – S08)
+         =================================================================== -->
+
+    <!-- SCENE 05 — CÁNH CỬA ÁNH SÁNG PORTAL (195vh · Dark -> Light) -->
+    <section class="scene scene--05" id="scene-05" data-scene="5" data-theme="light" data-vh="195" data-motion="scrub" data-canvas-mode="none" style="--scene-vh: 195;">
+      <div class="scene__stage">
+        <div class="s05-portal" id="s05-portal-frame">
+          <img
+            id="s05-portal-img"
+            src="assets/images/arena-panorama.jpg"
+            alt="Toàn cảnh nhà thi đấu cầu lông thảm xanh chuẩn quốc tế ShuttleSlot"
+            width="1408"
+            height="768"
+            decoding="async"
+            fetchpriority="high"
+          >
+          <div class="s05-portal__scrim" aria-hidden="true"></div>
+          <div class="scene__container s05-copy" id="s05-copy">
+            <p class="t-eyebrow s05-eyebrow">05 / KIẾN TRÚC NHÀ THI ĐẤU</p>
+            <h2 class="t-headline s05-headline">Không gian để bạn chơi hay hơn mỗi ngày.</h2>
+            <div class="s05-tags">
+              <span>TRẦN CAO</span>
+              <span>BIÊN RỘNG</span>
+              <span>THẢM CHUẨN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 06 — KHOA HỌC MẶT THẢM TRÊN ẢNH THẬT (180vh · Zero Coded Rectangles!) -->
+    <section class="scene scene--06" id="scene-06" data-scene="6" data-theme="light" data-vh="180" data-motion="scrub" data-canvas-mode="none" style="--scene-vh: 180;">
+      <div class="scene__stage">
+        <div class="scene__container s06-grid">
+          <div class="s06-photo-stage" id="s06-photo-stage">
+            <video id="s06-mat-video" class="studio-loop-video" muted loop playsinline preload="auto"></video>
+            <img
+              id="s06-mat-img"
+              src="assets/images/court-standard.jpg"
+              alt="Cận cảnh mặt thảm PVC cầu lông xanh vân tinh thể chống trượt"
+              width="1408"
+              height="768"
+              decoding="async"
+            >
+            <div class="s06-photo-scrim" aria-hidden="true"></div>
+
+            <!-- 3 Optical Callout Pins anchored directly onto the REAL emerald court mat -->
+            <button type="button" class="surface-pin is-active" data-surface-pin="1" style="left: 44%; top: 68%;" aria-label="Vân tinh thể chống trượt">
+              <span>01</span>
+            </button>
+            <button type="button" class="surface-pin" data-surface-pin="2" style="left: 62%; top: 76%;" aria-label="Lõi sợi gia cường">
+              <span>02</span>
+            </button>
+            <button type="button" class="surface-pin" data-surface-pin="3" style="left: 34%; top: 82%;" aria-label="Đệm hấp thụ xung lực">
+              <span>03</span>
+            </button>
+          </div>
+
+          <div class="s06-info">
+            <p class="t-eyebrow">06 / KHOA HỌC MẶT THẢM</p>
+            <h2 class="t-headline s06-headline">Êm từng bước bật nhảy.</h2>
+
+            <div class="s06-specs">
+              <article class="s06-spec-item is-active" data-surface-spec="1">
+                <span class="s06-spec-num">01</span>
+                <div>
+                  <h3 class="s06-spec-title">Vân tinh thể chống trượt</h3>
+                  <p class="t-micro">Phanh gấp &amp; xoay hướng chắc chân.</p>
+                </div>
+              </article>
+              <article class="s06-spec-item" data-surface-spec="2">
+                <span class="s06-spec-num">02</span>
+                <div>
+                  <h3 class="s06-spec-title">Lõi lưới sợi gia cường</h3>
+                  <p class="t-micro">Phẳng tuyệt đối suốt 18 giờ thi đấu.</p>
+                </div>
+              </article>
+              <article class="s06-spec-item" data-surface-spec="3">
+                <span class="s06-spec-num">03</span>
+                <div>
+                  <h3 class="s06-spec-title">Đệm bọt hấp thụ xung lực</h3>
+                  <p class="t-micro">Giảm chấn bảo vệ cổ chân &amp; đầu gối.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 07 — QUANG HỌC ĐÈN 45° & TĨNH GIÓ TRÊN ẢNH KIẾN TRÚC THẬT (175vh · Zero Coded Box!) -->
+    <section class="scene scene--07" id="scene-07" data-scene="7" data-theme="light" data-vh="175" data-motion="scrub" data-canvas-mode="none" style="--scene-vh: 175;">
+      <div class="scene__stage">
+        <div class="scene__container s07-layout">
+          <div class="s07-header">
+            <div>
+              <p class="t-eyebrow">07 / QUANG HỌC &amp; KHÍ ĐỘNG HỌC</p>
+              <div class="s07-phase-wrap">
+                <div class="s07-phase is-visible" id="s07-phase-a">
+                  <h2 class="t-headline">Đèn hành lang 45°.</h2>
+                  <p class="t-micro s07-sub">Ngửa mặt đập cầu không một giây lóa mắt.</p>
+                </div>
+                <div class="s07-phase" id="s07-phase-b">
+                  <h2 class="t-headline">0.0 M/S vùng bay.</h2>
+                  <p class="t-micro s07-sub">Điều hòa mát biên, không lệch quả cầu 5 gram.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="s07-toggle-group" role="group" aria-label="So sánh chuẩn chiếu sáng">
+              <button type="button" class="s07-toggle is-active" id="s07-btn-standard" data-light-mode="standard">Chuẩn ShuttleSlot</button>
+              <button type="button" class="s07-toggle" id="s07-btn-ordinary" data-light-mode="ordinary">Sân thường</button>
+            </div>
+          </div>
+
+          <!-- Real Architectural Ceiling Photo + Realistic Glare Compare Overlay -->
+          <div class="s07-photo-stage" id="s07-photo-stage">
+            <img
+              id="s07-ceiling-img"
+              src="assets/images/court-standard.jpg"
+              alt="Thiết kế trần cao và hai dãy đèn LED hành lang chống chói tại ShuttleSlot"
+              width="1408"
+              height="768"
+              decoding="async"
+            >
+            <div class="s07-side-glow" aria-hidden="true"></div>
+            <div class="s07-glare-sim" id="s07-glare-sim" aria-hidden="true">
+              <span class="s07-glare-label">ĐÈN TREO GIỮA SÂN — GÂY LÓA KHI NGỬA MẶT ĐẬP CẦU</span>
+            </div>
+            <div class="s07-airflow-overlay" id="s07-airflow-overlay" aria-hidden="true">
+              <span class="s07-draft-badge">0.0 M/S VÙNG BAY TĨNH GIÓ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 08 — BA PHÂN KHÚC SÂN ĐẤU (190vh · Horizontal Gallery + 9 Hotspots) -->
+    <section class="scene scene--08" id="scene-08" data-scene="8" data-theme="light" data-vh="190" data-motion="scrub" data-canvas-mode="none" style="--scene-vh: 190;">
+      <div class="scene__stage s08-stage">
+        <div class="scene__container s08-top">
+          <p class="t-eyebrow">08 / PHÂN KHÚC SÂN ĐẤU</p>
+          <h2 class="t-headline">Ba không gian. Một chuẩn thi đấu.</h2>
+        </div>
+
+        <div class="s08-viewport">
+          <div class="s08-track" id="s08-track">
+            <!-- Card 1: Standard -->
+            <article class="court-card">
+              <div class="court-card__media">
+                <img src="assets/images/court-standard.jpg" alt="Sân cầu lông hạng Standard Arena ShuttleSlot" width="1408" height="768" decoding="async">
+                <div class="court-card__scrim" aria-hidden="true"></div>
+                <div class="hotspot-wrap" style="left: 52%; top: 72%;">
+                  <button type="button" class="hotspot-btn" aria-label="Thảm PVC"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">THẢM PVC</div>
+                    <p class="hotspot-popover__desc">Bám đế, giảm chấn.</p>
+                  </div>
+                </div>
+                <div class="hotspot-wrap" style="left: 22%; top: 18%;">
+                  <button type="button" class="hotspot-btn" aria-label="Đèn 45 độ"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">ĐÈN 45°</div>
+                    <p class="hotspot-popover__desc">Không lóa mắt.</p>
+                  </div>
+                </div>
+                <div class="hotspot-wrap" style="left: 82%; top: 64%;">
+                  <button type="button" class="hotspot-btn" aria-label="Biên rộng"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">BIÊN RỘNG</div>
+                    <p class="hotspot-popover__desc">Cứu cầu an toàn.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="court-card__meta">
+                <span class="court-card__badge">01 · 12 SÂN</span>
+                <h3 class="court-card__title">STANDARD ARENA</h3>
+                <p class="t-micro">Thảm chuẩn · Tập luyện mỗi ngày.</p>
+              </div>
+            </article>
+
+            <!-- Card 2: VIP -->
+            <article class="court-card">
+              <div class="court-card__media">
+                <img src="assets/images/court-vip.jpg" alt="Sân cầu lông hạng VIP Private Court ShuttleSlot" width="1408" height="768" decoding="async">
+                <div class="court-card__scrim" aria-hidden="true"></div>
+                <div class="hotspot-wrap" style="left: 60%; top: 28%;">
+                  <button type="button" class="hotspot-btn" aria-label="Vách tiêu âm"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">TIÊU ÂM</div>
+                    <p class="hotspot-popover__desc">Riêng tư tuyệt đối.</p>
+                  </div>
+                </div>
+                <div class="hotspot-wrap" style="left: 82%; top: 62%;">
+                  <button type="button" class="hotspot-btn" aria-label="Lounge VIP"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">LOUNGE RIÊNG</div>
+                    <p class="hotspot-popover__desc">Tiếp khách cạnh sân.</p>
+                  </div>
+                </div>
+                <div class="hotspot-wrap" style="left: 34%; top: 22%;">
+                  <button type="button" class="hotspot-btn" aria-label="Điều hòa tĩnh gió"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">TĨNH GIÓ</div>
+                    <p class="hotspot-popover__desc">Mát sâu không lệch cầu.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="court-card__meta">
+                <span class="court-card__badge">02 · 06 SÂN</span>
+                <h3 class="court-card__title">VIP PRIVATE</h3>
+                <p class="t-micro">Tách biệt · Điều hòa · Lounge.</p>
+              </div>
+            </article>
+
+            <!-- Card 3: Competition -->
+            <article class="court-card">
+              <div class="court-card__media">
+                <img src="assets/images/court-competition.jpg" alt="Sân cầu lông hạng Competition Pro chuẩn giải đấu ShuttleSlot" width="1408" height="768" decoding="async">
+                <div class="court-card__scrim" aria-hidden="true"></div>
+                <div class="hotspot-wrap" style="left: 48%; top: 18%;">
+                  <button type="button" class="hotspot-btn" aria-label="Trần siêu cao"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">TRẦN CAO</div>
+                    <p class="hotspot-popover__desc">Chuẩn giải đấu.</p>
+                  </div>
+                </div>
+                <div class="hotspot-wrap" style="left: 52%; top: 72%;">
+                  <button type="button" class="hotspot-btn" aria-label="Mặt sân giải đấu"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">SÂN PRO</div>
+                    <p class="hotspot-popover__desc">Độ tương phản cao.</p>
+                  </div>
+                </div>
+                <div class="hotspot-wrap" style="left: 78%; top: 44%;">
+                  <button type="button" class="hotspot-btn" aria-label="Khán đài mini"></button>
+                  <div class="hotspot-popover">
+                    <div class="hotspot-popover__title">KHÁN ĐÀI</div>
+                    <p class="hotspot-popover__desc">Sẵn sàng tổ chức giải.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="court-card__meta">
+                <span class="court-card__badge">03 · 02 SÂN</span>
+                <h3 class="court-card__title">COMPETITION PRO</h3>
+                <p class="t-micro">Trần siêu cao · Chuẩn giải đấu.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHƯƠNG III — DỤNG CỤ, NHỊP SỐNG & HIẾU KHÁCH (Daylight → Night · S09 – S12)
+         =================================================================== -->
+
+    <!-- SCENE 09 — DỤNG CỤ & MẶT LƯỚI (180vh · Verified Studio Video scene-09-racket.mp4 ✓) -->
+    <section class="scene scene--09" id="scene-09" data-scene="9" data-theme="light" data-vh="180" data-motion="trigger-x" data-canvas-mode="none" style="--scene-vh: 180;">
+      <div class="scene__stage">
+        <div class="scene__container s09-grid">
+          <div class="s09-media-frame" id="s09-media-frame">
+            <video id="s09-racket-video" class="studio-loop-video" muted loop playsinline preload="auto"></video>
+            <img
+              id="s09-media-img"
+              src="assets/images/gear-racket-studio.jpg"
+              alt="Vợt cầu lông carbon đen mờ và giày cầu lông đế gum chuẩn thi đấu"
+              width="896"
+              height="1152"
+              decoding="async"
+            >
+            <span class="s09-glint-line" id="s09-glint-line" aria-hidden="true"></span>
+          </div>
+
+          <div class="s09-copy">
+            <p class="t-eyebrow">09 / DỤNG CỤ CHUẨN SÂN</p>
+            <h2 class="t-headline s09-headline">Chỉ cần mang tinh thần thi đấu.</h2>
+
+            <div class="s09-list">
+              <div class="s09-item" id="s09-item-1">
+                <span class="s09-item__num">01</span>
+                <span class="s09-item__text">Vợt carbon kiểm định lực căng định kỳ</span>
+              </div>
+              <div class="s09-item" id="s09-item-2">
+                <span class="s09-item__num">02</span>
+                <span class="s09-item__text">Giày đế gum bám sân · khử khuẩn mỗi lượt</span>
+              </div>
+              <div class="s09-item" id="s09-item-3">
+                <span class="s09-item__num">03</span>
+                <span class="s09-item__text">Quấn cán mới &amp; kiểm tra trước khi trao tay</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 10 — QUẦY TIẾP SỨC BÊN ĐƯỜNG BIÊN (170vh · Optional Video scene-10-lounge.mp4) -->
+    <section class="scene scene--10" id="scene-10" data-scene="10" data-theme="light" data-vh="170" data-motion="scrub" data-canvas-mode="none" style="--scene-vh: 170;">
+      <div class="scene__stage">
+        <div class="scene__container s10-grid">
+          <div class="s10-copy">
+            <p class="t-eyebrow">10 / COURT-SIDE LOUNGE</p>
+            <h2 class="t-headline s10-headline">Nạp năng lượng ngay bên đường biên.</h2>
+
+            <div class="s10-tags" role="group" aria-label="Khám phá quầy tiếp sức">
+              <button type="button" class="s10-tag is-active" data-lounge-focus="shuttle" data-lounge-pos="34% 62%" data-lounge-caption="Ống cầu lông vũ tuyển chọn — đường bay ổn định cho từng set 21–19.">Ống cầu thi đấu</button>
+              <button type="button" class="s10-tag" data-lounge-focus="drink" data-lounge-pos="58% 52%" data-lounge-caption="Nước điện giải ướp lạnh sẵn sàng tiếp sức ngay giữa hiệp nghỉ.">Nước điện giải lạnh</button>
+              <button type="button" class="s10-tag" data-lounge-focus="towel" data-lounge-pos="70% 74%" data-lounge-caption="Khăn thể thao sạch, quấn cán &amp; phụ kiện thiết yếu luôn đủ tại quầy.">Phụ kiện vợt</button>
+            </div>
+
+            <p class="t-micro s10-caption" id="s10-caption">
+              Ống cầu lông vũ tuyển chọn — đường bay ổn định cho từng set 21–19.
+            </p>
+          </div>
+
+          <div class="s10-media-frame" id="s10-media-frame">
+            <video id="s10-lounge-video" class="studio-loop-video" muted loop playsinline preload="auto"></video>
+            <img
+              id="s10-media-img"
+              src="assets/images/lounge-shuttle-studio.jpg"
+              alt="Ống cầu lông vũ, chai nước điện giải lạnh và khăn thể thao tại quầy Lounge ShuttleSlot"
+              width="896"
+              height="1152"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 11 — NHỊP ĐẬP 05:00 — 23:00 HÒA CẢNH 3 ẢNH SÂN THẬT (185vh) -->
+    <section class="scene scene--11" id="scene-11" data-scene="11" data-theme="dark" data-vh="185" data-motion="scrub" data-canvas-mode="volumetric-lights" style="--scene-vh: 185;">
+      <div class="scene__stage">
+        <div class="s11-cinema-layers" aria-hidden="true">
+          <img class="s11-layer" id="s11-img-morning" src="assets/images/arena-panorama.jpg" alt="" width="1408" height="768" decoding="async">
+          <img class="s11-layer" id="s11-img-dusk" src="assets/images/court-vip.jpg" alt="" width="1408" height="768" decoding="async">
+          <img class="s11-layer" id="s11-img-night" src="assets/images/court-competition.jpg" alt="" width="1408" height="768" decoding="async">
+          <div class="s11-scrim" id="s11-scrim"></div>
+        </div>
+
+        <div class="scene__container s11-wrap" id="s11-wrap">
+          <p class="t-eyebrow s11-eyebrow">11 / NHỊP ĐẬP MỖI NGÀY</p>
+          <div class="t-giant-telemetry s11-clock" id="s11-clock">05:00</div>
+          <p class="s11-period" id="s11-period">BÌNH MINH TỈNH THỨC</p>
+          <p class="t-micro s11-desc" id="s11-desc">Những đường cầu đầu tiên đánh thức cả thành phố.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 12 — CHUẨN MỰC HIẾU KHÁCH TRÊN NỀN LOUNGE THẬT (180vh) -->
+    <section class="scene scene--12" id="scene-12" data-scene="12" data-theme="dark" data-vh="180" data-motion="scrub" data-canvas-mode="none" style="--scene-vh: 180;">
+      <div class="scene__stage">
+        <div class="cinema-bg s12-bg" aria-hidden="true">
+          <img class="cinema-bg__img" src="assets/images/court-vip.jpg" alt="" width="1408" height="768" decoding="async">
+          <div class="s12-bg__scrim"></div>
+        </div>
+
+        <div class="scene__container s12-wrap">
+          <div class="s12-head">
+            <p class="t-eyebrow">12 / CHUẨN MỰC PHỤC VỤ</p>
+            <h2 class="t-headline">Mọi chi tiết sẵn sàng trước khi bạn đến.</h2>
+          </div>
+
+          <div class="s12-cards">
+            <article class="s12-card" id="s12-card-1">
+              <span class="s12-card__num">01</span>
+              <h3 class="s12-card__title">KHUNG 30 PHÚT</h3>
+              <p class="t-micro">36 khung giờ linh hoạt mỗi ngày.</p>
+            </article>
+            <article class="s12-card" id="s12-card-2">
+              <span class="s12-card__num">02</span>
+              <h3 class="s12-card__title">LỊCH CỐ ĐỊNH -5%</h3>
+              <p class="t-micro">Giữ sân trọn mùa cho các CLB.</p>
+            </article>
+            <article class="s12-card" id="s12-card-3">
+              <span class="s12-card__num">03</span>
+              <h3 class="s12-card__title">HOÀN TRẢ RÕ RÀNG</h3>
+              <p class="t-micro">Trước 24h: 100% · 6–24h: 50%.</p>
+            </article>
+            <article class="s12-card" id="s12-card-4">
+              <span class="s12-card__num">04</span>
+              <h3 class="s12-card__title">NÂNG HẠNG VIP MIỄN PHÍ</h3>
+              <p class="t-micro">Ưu tiên đổi sân khi bảo dưỡng.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CHƯƠNG IV — TỔ HỢP THẬT, ĐẶC QUYỀN & KẾT MÀN (Executive Midnight · S13 – S16)
+         =================================================================== -->
+
+    <!-- SCENE 13 — HÀ NỘI FLAGSHIPS: ẢNH TỔ HỢP THẬT + GPS PULSE (190vh · Zero Coded Map!) -->
+    <section class="scene scene--13" id="scene-13" data-scene="13" data-theme="dark" data-vh="190" data-motion="scrub" data-canvas-mode="none" style="--scene-vh: 190;">
+      <div class="scene__stage">
+        <div class="scene__container s13-layout">
+          <div class="venue-photo-stage" id="s13-photo-stage">
+            <img class="venue-photo is-active" id="s13-photo-hbt" src="assets/images/court-competition.jpg" alt="Tổ hợp sân cầu lông ShuttleSlot Bách Khoa Hà Nội" width="1408" height="768" decoding="async">
+            <img class="venue-photo" id="s13-photo-cg" src="assets/images/court-standard.jpg" alt="Tổ hợp sân cầu lông ShuttleSlot Cầu Giấy Hà Nội" width="1408" height="768" decoding="async">
+            <div class="venue-photo-scrim" aria-hidden="true"></div>
+            <div class="gps-pill">
+              <span class="gps-pill__dot"></span>
+              <span id="s13-gps-badge">HÀ NỘI · 21.0055° N · 105.8431° E</span>
+            </div>
+          </div>
+
+          <div class="venue-dossier" id="s13-venue-card">
+            <div class="venue-tabs" role="tablist" aria-label="Tổ hợp Hà Nội">
+              <button type="button" class="venue-tab is-active" data-venue-switch="hn-hbt" role="tab" aria-selected="true">Bách Khoa</button>
+              <button type="button" class="venue-tab" data-venue-switch="hn-cg" role="tab" aria-selected="false">Cầu Giấy</button>
+            </div>
+
+            <p class="t-eyebrow" id="s13-coords">21.0055° N · 105.8431° E</p>
+            <h2 class="t-headline venue-name" id="s13-name">ShuttleSlot Bách Khoa</h2>
+            <p class="venue-district" id="s13-district">Hai Bà Trưng · Hà Nội</p>
+
+            <div class="venue-facts">
+              <div>
+                <span class="venue-facts__lbl">QUY MÔ</span>
+                <span class="venue-facts__val" id="s13-courts">08 SÂN (05 STD · 02 VIP · 01 PRO)</span>
+              </div>
+              <div>
+                <span class="venue-facts__lbl">GIỜ MỞ CỬA</span>
+                <span class="venue-facts__val" id="s13-hours">T2–T6 06:00–22:00 · T7–CN 05:00–23:00</span>
+              </div>
+            </div>
+
+            <p class="t-micro venue-highlight" id="s13-highlight">
+              Tổ hợp trọng điểm trung tâm Thủ đô với sân Competition chuẩn giải đấu.
+            </p>
+
+            <a href="http://127.0.0.1:8000/booking.html?branch_id=1" data-app-href="/booking.html?branch_id=1" id="s13-book-link" target="_blank" rel="noopener noreferrer" class="venue-cta">
+              <span>Xem lịch sân cơ sở này</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 14 — NAM SÀI GÒN & MỞ RỘNG TRÊN ẢNH THẬT (175vh · Zero Coded Map!) -->
+    <section class="scene scene--14" id="scene-14" data-scene="14" data-theme="dark" data-vh="175" data-motion="scrub" data-canvas-mode="none" style="--scene-vh: 175;">
+      <div class="scene__stage">
+        <div class="scene__container s13-layout">
+          <div class="venue-photo-stage">
+            <img class="venue-photo is-active" src="assets/images/court-vip.jpg" alt="Tổ hợp sân cầu lông ShuttleSlot Phú Mỹ Hưng Quận 7 TP.HCM" width="1408" height="768" decoding="async">
+            <div class="venue-photo-scrim" aria-hidden="true"></div>
+            <div class="gps-pill">
+              <span class="gps-pill__dot"></span>
+              <span>TP.HCM · 10.7295°N · 106.7218°E</span>
+            </div>
+          </div>
+
+          <div class="venue-dossier" id="s14-venue-card">
+            <p class="t-eyebrow">14 / NAM SÀI GÒN</p>
+            <h2 class="t-headline venue-name">ShuttleSlot Phú Mỹ Hưng</h2>
+            <p class="venue-district">Quận 7, TP. Hồ Chí Minh</p>
+
+            <div class="venue-facts">
+              <div>
+                <span class="venue-facts__lbl">QUY MÔ</span>
+                <span class="venue-facts__val">06 SÂN (3 STD / 2 VIP / 1 PRO)</span>
+              </div>
+              <div>
+                <span class="venue-facts__lbl">GIỜ MỞ CỬA</span>
+                <span class="venue-facts__val">T2–T6 06:00–22:00 · T7–CN 05:00–23:00</span>
+              </div>
+            </div>
+
+            <p class="t-micro venue-highlight">
+              Tổ hợp thi đấu chuẩn quốc tế Nam Sài Gòn.
+            </p>
+
+            <a href="http://127.0.0.1:8000/booking.html?branch_id=3" data-app-href="/booking.html?branch_id=3" target="_blank" rel="noopener noreferrer" class="venue-cta">
+              <span>Xem lịch sân Phú Mỹ Hưng</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <div class="s14-expansion" id="s14-expansion">
+              <span class="s14-expansion__dot"></span>
+              <span>SẮP MỞ RỘNG: ĐÀ NẴNG &amp; HẢI PHÒNG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 15 — HỘI VIÊN INNER CIRCLE TRÊN NỀN ĐẤU TRƯỜNG ĐÊM (185vh) -->
+    <section class="scene scene--15" id="scene-15" data-scene="15" data-theme="dark" data-vh="185" data-motion="scrub" data-canvas-mode="prestige-bokeh" style="--scene-vh: 185;">
+      <div class="scene__stage">
+        <div class="cinema-bg s15-bg" aria-hidden="true">
+          <img class="cinema-bg__img" src="assets/images/court-competition.jpg" alt="" width="1408" height="768" decoding="async">
+          <div class="s15-bg__scrim"></div>
+        </div>
+        <video id="s15-aura-video" class="s15-aura-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+
+        <div class="scene__container s15-wrap">
+          <div class="s15-head">
+            <p class="t-eyebrow">15 / SHUTTLESLOT INNER CIRCLE</p>
+            <h2 class="t-headline">Gắn bó càng sâu, đặc quyền càng rộng.</h2>
+          </div>
+
+          <div class="s15-tiers" id="s15-tiers">
+            <article class="tier-card" data-tier="bronze">
+              <div class="tier-card__top">
+                <span class="tier-card__name">BRONZE</span>
+                <span class="tier-card__discount">0%</span>
+              </div>
+              <div>
+                <div class="tier-card__threshold">KHỞI ĐẦU</div>
+                <p class="tier-card__perk">Tích điểm · Ví hoàn tiền.</p>
+              </div>
+            </article>
+
+            <article class="tier-card" data-tier="silver">
+              <div class="tier-card__top">
+                <span class="tier-card__name">SILVER</span>
+                <span class="tier-card__discount">-5%</span>
+              </div>
+              <div>
+                <div class="tier-card__threshold">TỪ 2 TRIỆU</div>
+                <p class="tier-card__perk">Giảm 5% mọi khung giờ.</p>
+              </div>
+            </article>
+
+            <article class="tier-card" data-tier="gold">
+              <div class="tier-card__top">
+                <span class="tier-card__name">GOLD</span>
+                <span class="tier-card__discount">-10%</span>
+              </div>
+              <div>
+                <div class="tier-card__threshold">TỪ 5 TRIỆU</div>
+                <p class="tier-card__perk">Chơi Trước, Trả Sau (2 lượt).</p>
+              </div>
+            </article>
+
+            <article class="tier-card" data-tier="platinum">
+              <div class="tier-card__top">
+                <span class="tier-card__name">PLATINUM</span>
+                <span class="tier-card__discount">-15%</span>
+              </div>
+              <div>
+                <div class="tier-card__threshold">TỪ 10 TRIỆU</div>
+                <p class="tier-card__perk">Chơi Trước, Trả Sau (5 lượt).</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="s15-quotes" id="s15-quotes">
+            <blockquote class="quote-card">
+              <p class="quote-card__text">“Đèn không chói, thảm cực êm chân sau hai tiếng đánh đôi.”</p>
+              <footer class="quote-card__foot"><strong class="quote-card__author">Minh Quân</strong> · <span class="quote-card__meta">Bách Khoa</span></footer>
+            </blockquote>
+            <blockquote class="quote-card">
+              <p class="quote-card__text">“Sân VIP mát sâu mà đường cầu vẫn bay chuẩn không tạt gió.”</p>
+              <footer class="quote-card__foot"><strong class="quote-card__author">Thu Hà</strong> · <span class="quote-card__meta">Phú Mỹ Hưng</span></footer>
+            </blockquote>
+            <blockquote class="quote-card">
+              <p class="quote-card__text">“Lịch cố định cực gọn, bảo dưỡng còn được nâng VIP miễn phí.”</p>
+              <footer class="quote-card__foot"><strong class="quote-card__author">Hoàng Nam</strong> · <span class="quote-card__meta">Cầu Giấy</span></footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 16 — SÂN ĐÃ SÁNG ĐÈN & CORPORATE FOOTER (180vh · Real Illuminated Court Finale) -->
+    <section class="scene scene--16" id="scene-16" data-scene="16" data-theme="dark" data-vh="180" data-motion="trigger-x" data-canvas-mode="volumetric-lights" style="--scene-vh: 180;">
+      <div class="scene__stage s16-stage">
+        <div class="cinema-bg s16-bg" aria-hidden="true">
+          <img class="cinema-bg__img" id="s16-bg-img" src="assets/images/court-competition.jpg" alt="Mặt sân cầu lông sáng đèn chờ lượt giao cầu ShuttleSlot" width="1408" height="768" decoding="async">
+          <div class="s16-bg__scrim"></div>
+        </div>
+
+        <div class="scene__container s16-center" id="s16-center">
+          <p class="t-eyebrow">16 / YOUR SERVE</p>
+          <h2 class="t-hero s16-headline">
+            <span>SÂN ĐÃ SÁNG ĐÈN.</span>
+            <span class="is-emerald">ĐẾN LƯỢT BẠN.</span>
+          </h2>
+
+          <div class="s16-actions">
+            <a href="http://127.0.0.1:8000/booking.html" data-app-href="/booking.html" target="_blank" rel="noopener noreferrer" id="s16-cta-book" class="btn-primary-luminous btn-magnetic">
+              <span>Đặt sân ngay hôm nay</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" id="s16-cta-partner" class="btn-glass-outline btn-magnetic" data-open-partner-modal>
+              <span>Tổ chức Giải đấu &amp; Hợp tác</span>
+            </button>
+          </div>
+        </div>
+
+        <footer id="site-footer" aria-label="Thông tin doanh nghiệp ShuttleSlot">
+          <div class="footer-grid">
+            <div>
+              <div class="brand-mark">
+                <span class="brand-mark__court" aria-hidden="true"></span>
+                <span class="brand-mark__text">SHUTTLESLOT</span>
+              </div>
+              <p class="t-micro footer-tagline">Chuỗi tổ hợp sân cầu lông chuẩn thi đấu.</p>
+            </div>
+
+            <div>
+              <div class="footer-col__title">TỔ HỢP</div>
+              <ul class="footer-links">
+                <li><a href="http://127.0.0.1:8000/booking.html?branch_id=1" data-app-href="/booking.html?branch_id=1" target="_blank" rel="noopener noreferrer">Hà Nội · Bách Khoa</a></li>
+                <li><a href="http://127.0.0.1:8000/booking.html?branch_id=2" data-app-href="/booking.html?branch_id=2" target="_blank" rel="noopener noreferrer">Hà Nội · Cầu Giấy</a></li>
+                <li><a href="http://127.0.0.1:8000/booking.html?branch_id=3" data-app-href="/booking.html?branch_id=3" target="_blank" rel="noopener noreferrer">TP.HCM · Phú Mỹ Hưng</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="footer-col__title">TRẢI NGHIỆM</div>
+              <ul class="footer-links">
+                <li><a href="http://127.0.0.1:8000/index.html" data-app-href="/index.html" target="_blank" rel="noopener noreferrer">Bản đồ chi nhánh</a></li>
+                <li><a href="http://127.0.0.1:8000/pricing.html" data-app-href="/pricing.html" target="_blank" rel="noopener noreferrer">Bảng giá khung giờ</a></li>
+                <li><a href="http://127.0.0.1:8000/profile.html" data-app-href="/profile.html" target="_blank" rel="noopener noreferrer">Hội viên Inner Circle</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="footer-col__title">KẾT NỐI</div>
+              <ul class="footer-links">
+                <li>Hotline: 1900 6868</li>
+                <li>hello@shuttleslot.vn</li>
+                <li><button type="button" class="footer-link-btn" data-open-partner-modal>Hợp tác &amp; Giải đấu ↗</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span>© 2026 SHUTTLESLOT ARENAS. ALL RIGHTS RESERVED.</span>
+            <button type="button" class="back-to-top" id="back-to-top">↑ LÊN ĐẦU HÀNH TRÌNH</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Tournament & Partnership Contact Modal -->
+  <div class="modal-backdrop" id="partner-modal" role="dialog" aria-modal="true" aria-labelledby="partner-modal-title" hidden>
+    <div class="modal-dialog" data-lenis-prevent>
+      <div class="modal-header">
+        <div>
+          <p class="t-eyebrow">HỢP TÁC DOANH NGHIỆP &amp; GIẢI ĐẤU</p>
+          <h3 class="t-context" id="partner-modal-title" style="margin-top: 8px;">Kết nối cùng ShuttleSlot</h3>
+        </div>
+        <button type="button" class="modal-close" id="partner-modal-close" aria-label="Đóng hộp thoại">×</button>
+      </div>
+
+      <form id="partner-form" novalidate>
+        <div class="form-field">
+          <label class="form-label" for="partner-name">Họ tên hoặc Tên đơn vị *</label>
+          <input class="form-input" id="partner-name" name="fullName" type="text" placeholder="Ví dụ: CLB Cầu lông Bách Khoa" required>
+          <span class="field-error" id="err-fullName"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="partner-contact">Số điện thoại hoặc Email *</label>
+          <input class="form-input" id="partner-contact" name="contact" type="text" placeholder="0901 234 567 hoặc email@donvi.vn" required>
+          <span class="field-error" id="err-contact"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="partner-topic">Nội dung quan tâm *</label>
+          <select class="form-input" id="partner-topic" name="topic" required>
+            <option value="tournament">Tổ chức Giải đấu Cầu lông</option>
+            <option value="corporate_club">Đặt lịch cố định Doanh nghiệp / CLB</option>
+            <option value="venue_partnership">Hợp tác Mặt bằng &amp; Mở rộng Tổ hợp</option>
+            <option value="sponsorship">Tài trợ &amp; Truyền thông Thể thao</option>
+          </select>
+          <span class="field-error" id="err-topic"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="partner-message">Ghi chú ngắn (tùy chọn)</label>
+          <textarea class="form-input" id="partner-message" name="message" rows="3" maxlength="500" placeholder="Quy mô dự kiến, thời gian hoặc khu vực mong muốn..."></textarea>
+          <span class="field-error" id="err-message"></span>
+        </div>
+
+        <button type="submit" class="btn-primary-luminous" style="width: 100%; justify-content: center; margin-top: 6px;">
+          Gửi yêu cầu kết nối →
+        </button>
+      </form>
+
+      <div class="modal-success" id="partner-success">
+        <div class="modal-success__badge">✓</div>
+        <h4 class="t-context" style="margin-bottom: 8px;">Đã tiếp nhận yêu cầu!</h4>
+        <p class="t-micro" style="color: var(--text-dark-secondary); margin-bottom: 18px;">
+          Đội ngũ điều phối tổ hợp ShuttleSlot sẽ liên hệ với bạn trong vòng 24 giờ làm việc. Mã tham chiếu: <strong id="partner-ref-code" class="is-emerald">SS-2026</strong>.
+        </p>
+        <button type="button" class="btn-glass-outline" id="partner-success-close">Đóng lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lenis Smooth Scroll & GSAP 3 + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
