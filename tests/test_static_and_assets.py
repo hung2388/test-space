@@ -1,4 +1,4 @@
-"""Gate G1 — Static Structure, Bespoke HD Assets & ES Module Syntax Verification."""
+"""Gate G1 — Static Structure, Pure Native HD Assets (Zero Photoshop) & ES Module Syntax Verification (v5.5)."""
 from __future__ import annotations
 
 import re
@@ -25,20 +25,42 @@ REQUIRED_CODE_FILES = [
     "assets/js/main.js",
 ]
 
+# 25 Pure Native HD Images + 6 Member Avatars (Zero Photoshop!)
 REQUIRED_IMAGES = [
+    "assets/images/court-competition.jpg",
     "assets/images/hero-silhouette.jpg",
     "assets/images/shuttle-macro.jpg",
     "assets/images/arena-panorama.jpg",
-    "assets/images/court-standard.jpg",
     "assets/images/court-vip.jpg",
-    "assets/images/court-competition.jpg",
-    "assets/images/gear-racket-studio.jpg",
-    "assets/images/lounge-shuttle-studio.jpg",
+    "assets/images/s04-arena-banners.jpg",
+    "assets/images/s06-mat-closeup.jpg",
+    "assets/images/s07-lighting-closeup.jpg",
+    "assets/images/s08-ac-closeup.jpg",
+    "assets/images/gear-rackets-branded.jpg",
+    "assets/images/gear-shoes-lining.jpg",
+    "assets/images/gear-shuttles-g100.jpg",
+    "assets/images/gear-towel-lining.jpg",
+    "assets/images/courtside-drink-bar.jpg",
+    "assets/images/s12-sun-01-dawn.jpg",
+    "assets/images/s12-sun-02-noon.jpg",
+    "assets/images/s12-sun-03-sunset-night.jpg",
+    "assets/images/s13-club-night.jpg",
+    "assets/images/map-hanoi-dark.jpg",
+    "assets/images/map-hcm-dark.jpg",
+    "assets/images/finale-hand-poised.jpg",
+    "assets/images/finale-hand-gripped.jpg",
+]
+
+REQUIRED_AVATARS = [f"assets/images/avatars/avatar-0{i}.jpg" for i in range(1, 7)]
+REQUIRED_CARDS = [
+    "assets/images/cards/card-bronze-falcon.jpg",
+    "assets/images/cards/card-silver-panther.jpg",
+    "assets/images/cards/card-gold-tiger.jpg",
+    "assets/images/cards/card-platinum-dragon.jpg",
 ]
 
 REQUIRED_VIDEOS = [
     "assets/videos/scene-03-spin.mp4",
-    "assets/videos/scene-09-racket.mp4",
 ]
 
 CSS_ORDER = [
@@ -56,35 +78,37 @@ def fail(msg: str) -> None:
 
 
 def main() -> None:
-    # TM-STATIC-01: Required code files
     for rel in REQUIRED_CODE_FILES:
         p = ROOT / rel
         if not p.exists() or p.stat().st_size == 0:
             fail(f"TM-STATIC-01 missing or empty file: {rel}")
     print("[PASS] TM-STATIC-01: All 13 core HTML/CSS/JS files present & non-empty.")
 
-    # TM-STATIC-02: Required 8 HD images + scene-03-spin.mp4
     for rel in REQUIRED_IMAGES:
         p = ROOT / rel
         if not p.exists() or p.stat().st_size < 10_000:
-            fail(f"TM-STATIC-02 missing or tiny image: {rel}")
+            fail(f"TM-STATIC-02v55 missing or tiny image: {rel}")
         with Image.open(p) as img:
             w, h = img.size
             if max(w, h) < 1024:
-                fail(f"TM-STATIC-02 low-res image {rel}: {w}x{h} (need >= 1024px)")
+                fail(f"TM-STATIC-02v55 low-res image {rel}: {w}x{h} (need >= 1024px)")
+    for rel in REQUIRED_AVATARS + REQUIRED_CARDS:
+        p = ROOT / rel
+        if not p.exists() or p.stat().st_size < 10_000:
+            fail(f"TM-STATIC-02v55 missing or tiny asset: {rel}")
     for rel in REQUIRED_VIDEOS:
         p = ROOT / rel
         if not p.exists() or p.stat().st_size < 1_000_000:
-            fail(f"TM-STATIC-02 missing or invalid video sprite: {rel}")
-    print("[PASS] TM-STATIC-02: All 08 HD images (>=1024px) & 02 verified Veo video sprites verified.")
+            fail(f"TM-STATIC-02v55 missing or invalid video sprite: {rel}")
+    print(f"[PASS] TM-STATIC-02v55: All {len(REQUIRED_IMAGES)} HD photos, {len(REQUIRED_CARDS)} metallic cards, {len(REQUIRED_AVATARS)} avatars & spin video verified.")
 
-    # TM-STATIC-03: CSS order, no broken local paths, zero Three.js
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     css_links = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="(assets/css/[^"]+)"', html)
     if css_links != CSS_ORDER:
         fail(f"TM-STATIC-03 CSS load order mismatch: {css_links} != {CSS_ORDER}")
 
-    local_refs = re.findall(r'(?:src|href)="(assets/[^"?#]+)"', html)
+    # Verify every active src/href exists (excluding optional auto-upgrade data-upgrade-src attributes)
+    local_refs = re.findall(r'(?<!upgrade-)(?:src|href)="(assets/[^"?#]+)"', html)
     for ref in local_refs:
         if not (ROOT / ref).exists():
             fail(f"TM-STATIC-03 broken local asset reference in index.html: {ref}")
@@ -95,7 +119,6 @@ def main() -> None:
             fail(f"TM-STATIC-03 forbidden Three.js import found in {rel}")
     print("[PASS] TM-STATIC-03: CSS order exact, 0 broken local links, 0 Three.js imports.")
 
-    # TM-STATIC-04: Node syntax check on all 7 ES modules
     js_files = [f for f in REQUIRED_CODE_FILES if f.endswith(".js")]
     for rel in js_files:
         proc = subprocess.run(["node", "--check", str(ROOT / rel)], capture_output=True, text=True)
@@ -103,7 +126,6 @@ def main() -> None:
             fail(f"TM-STATIC-04 syntax error in {rel}:\n{proc.stderr}")
     print(f"[PASS] TM-STATIC-04: All {len(js_files)} ES modules passed `node --check`.")
 
-    # TM-STATIC-05 (v4.0): CSS Token Integrity — every var(--...) used must exist in tokens.css or allowed runtime vars
     tokens_css = (ROOT / "assets/css/tokens.css").read_text(encoding="utf-8")
     defined_vars = set(re.findall(r"(--[a-zA-Z0-9_-]+)\s*:", tokens_css)) | {
         "--scene-vh",

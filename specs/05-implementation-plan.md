@@ -1,35 +1,43 @@
-# ShuttleSlot Flagship — Spec 05: Phased Upgrade Plan to v4.0 (Zero Coded Figures)
+# ShuttleSlot Flagship — Spec 05: Phased Upgrade Plan to v5.5 (Zero-Photoshop Native Quality)
 
-> **Version:** 4.0.0  
+> **Version:** 5.5.0  
 > **Depends on:** `specs/00-constitution.md` → `specs/04-canvas-and-js-architecture.md`  
-> **Rule:** Chỉ chạy triển khai sau khi người dùng duyệt bộ Spec v4.0.
+> **Hard Rule (`CB-4`):** Tuyệt đối KHÔNG dùng Python PIL / Photoshop cắt ghép ảnh thay thế nếu Nano Banana hết quota. Chỉ sử dụng ảnh gen nguyên bản một lần từ đầu!
 
 ---
 
-## 1. Kế hoạch Nâng cấp 4 Pha (Tối ưu tốc độ, không phá vỡ các phần đã duyệt!)
+## 1. Lộ Trình Triển Khai 4 Pha (v5.0 → v5.5)
 
 ```mermaid
 flowchart LR
-    U1["Phase 1<br/>Tạo 05 Ảnh Điện Ảnh HD Mới<br/>(S01, S04, S06, S07, S16)"] --> U2["Phase 2<br/>Cập nhật index.html & scenes.css<br/>(Xóa 100% Figure Code)"]
-    U2 --> U3["Phase 3<br/>Tinh gọn canvas-engine.js (4 VFX Modes)<br/>& Nâng cấp scroll-choreography.js"]
-    U3 --> U4["Phase 4<br/>Cập nhật & Pass Hard Harness v4.0<br/>(13 Ảnh HD + Zero Coded Figures)"]
+    P1["Phase 1<br/>Gen Nguyên Bản 100% Bộ Ảnh Mới<br/>(Nano Banana Single-Pass:<br/>S04, S06-08, S10-13, 6 Avatar, S17)"] --> P2["Phase 2<br/>Cập Nhật HTML & CSS v5.5<br/>(S01 & Portal v4.0, S13 Editorial,<br/>Thẻ Khắc Linh Vật + 6 Review Avatar)"]
+    P2 --> P3["Phase 3<br/>Cập Nhật JS & Canvas v5.5<br/>(Zoom PA1 <=1.14x, Solar Arc 3 Ảnh,<br/>Bỏ Tọa Độ GPS S14-S15)"]
+    P3 --> P4["Phase 4<br/>Kiểm Định Hard Harness v5.5<br/>(Zero Photoshop · Zero Coords ·<br/>Max Scale <=1.18 · 100% PASS)"]
 ```
 
-### Phase 1 — Sinh 05 Ảnh Điện Ảnh HD Mới (Nano Banana song song) & Kiểm định `CB-3`
-1. `assets/images/opening-arena-dark.jpg` *(Scene 01 Mở đầu — đồng tông 100% với `hero-silhouette.jpg`!)*
-2. `assets/images/scale-arena-hall.jpg` *(Scene 04 Quy mô)*
-3. `assets/images/mat-footwork-macro.jpg` *(Scene 06 Mặt thảm macro chân thật)*
-4. `assets/images/lighting-ceiling-real.jpg` *(Scene 07 Trần & đèn hành lang 45° thật)*
-5. `assets/images/finale-lit-court.jpg` *(Scene 16 Sân sáng đèn & quả cầu chờ giao)*
+---
 
-### Phase 2 — Nâng cấp `index.html` & `assets/css/scenes.css`
-- Giữ nguyên vẹn 100% các Scene đã đạt chuẩn vàng (`S02`, `S03`, `S05`, `S08`, `S09`, `S10`).
-- Thay thế toàn bộ figure code ở `S01, S04, S06, S07, S11, S12, S13, S14, S15, S16` bằng khung ảnh điện ảnh HD + lớp scrim hòa nền không vết cắt + điểm chú thích quang học trên ảnh thật.
+## 2. Chi Tiết Thực Thi Từng Pha
 
-### Phase 3 — Tinh gọn `canvas-engine.js`, `scroll-choreography.js`, `interactions.js` & `main.js`
-- Xóa bỏ vĩnh viễn các hàm vẽ figure (`drawCourtGeometry`, `drawLightingAndAirflow`, `drawVietnamNetwork`, `drawLightArchitecturalGrid`).
-- Nâng cấp hiệu ứng **Khai màn bật đèn sân khấu thực tế** ở Scene 01 (đồng bộ hoàn toàn ánh sáng sang Scene 02), **cross-dissolve 3 ảnh sân Sáng→Chiều→Đêm** ở Scene 11, **so sánh lóa đèn thực tế** ở Scene 07 và **chuyển ảnh tổ hợp** ở Scene 13–14.
+### Phase 1 — Gen Mới Nguyên Bản Toàn Bộ Ảnh Thiếu / Ảnh Từng Bị Cắt Ghép (Zero Photoshop!)
+1. **Xóa bỏ các file từng ghép bằng PIL ở bản 5.0:** Thay mới hoàn toàn bằng ảnh **Single-Pass Native Nano Banana**:
+   - **Cụm Kiến trúc & Phương án 1 (`4 ảnh`):** `s04-arena-banners.jpg` (nhà thi đấu có bạt trần gen mới nguyên tấm), `s06-mat-closeup.jpg` (cận cảnh thảm PVC), `s07-lighting-closeup.jpg` (cận cảnh đèn hành lang 45°), `s08-ac-closeup.jpg` (cận cảnh điều hòa âm vách).
+   - **Cụm Đồ thuê & Quầy pha chế (`3 ảnh`):** `gear-rackets-branded.jpg` (gen native), `gear-towel-lining.jpg` (gen native), và **`courtside-drink-bar.jpg`** (quầy pha chế kiểu quán trà sữa có nhân viên + máy bán tự động).
+   - **Cụm 3 Ảnh Mặt trời Mọc → Trưa → Lặn (`3 ảnh` cho `S12`):** `s12-sun-01-dawn.jpg`, `s12-sun-02-noon.jpg`, `s12-sun-03-sunset-night.jpg`.
+   - **Cụm Cộng đồng CLB, 6 Avatar & Kết màn nắm vợt (`8 ảnh`):** `s13-club-night.jpg`, 06 ảnh chân dung `avatar-01.jpg`..`avatar-06.jpg` (hoặc tạo theo từng cặp gọn nhẹ), cùng cặp ảnh kết màn nguyên bản **`finale-hand-poised.jpg`** & **`finale-hand-gripped.jpg`**.
+2. **Circuit Breaker `CB-4` (Chống Quota Fallback Giả):** Nếu model Nano Banana báo chạm ngưỡng quota `429` khi đang gen dở, **dừng ngay và gửi danh sách đúng những ảnh còn lại kèm prompt chuẩn** để bạn gen trực tiếp trên Gemini Web hoặc chờ reset — **tuyệt đối không chạy script PIL cắt ghép ảnh tạm làm vỡ nét!**
 
-### Phase 4 — Cập nhật Hard Harness v4.0 (`tests/`) & Nghiệm thu 100% PASS
-- Cập nhật `test_static_and_assets.py` (yêu cầu đủ **13 ảnh HD `>= 1024px`** + `scene-03-spin.mp4` + `scene-09-racket.mp4`) và `test_content_contracts.py` (bổ sung **`TM-CONTENT-08`: Zero Coded Figures** cấm `.mat-stack`, `drawVietnamNetwork`, `drawLightingAndAirflow`, `drawCourtGeometry`).
-- Chạy `python scripts/verify_gates.py` đạt PASS 100% trước khi bàn giao.
+### Phase 2 — Nâng Cấp Giao Diện `index.html`, `components.css` & `scenes.css`
+- Khôi phục cấu trúc DOM & CSS của **`S01`** và **`#s05-portal-frame` (`S04 → S05`)** về đúng chuẩn mượt của bản `4.0`.
+- Dựng khung ảnh riêng sắc nét + hiệu ứng ống kính cho **`S06`**, **`S07`**, **`S08`** theo Phương án 1.
+- Dựng sân khấu 3 lớp ảnh Mặt trời cho **`S12`** và thiết kế mới hoàn toàn **`S13`** theo bố cục **Editorial Split Poster + Bảng chỉ số Hairline Ledger**.
+- Xóa toàn bộ hiển thị tọa độ GPS trên **`S14` & `S15`**.
+- Thiết kế lớp **SVG Khắc Nét Kim Loại 4 Linh Vật** (`Chim Ưng`, `Báo Đen`, `Mãnh Hổ`, **`Rồng` trên thẻ `Platinum`**), đẩy cao hàng 4 thẻ ở **`S16`** và dựng lưới **06 thẻ đánh giá khách hàng có ảnh Avatar tròn** ở nửa dưới.
+
+### Phase 3 — Nâng Cấp `canvas-engine.js`, `scroll-choreography.js`, `config.js` & `main.js`
+- Đưa `playOpeningLightsIgnition` và `tl01`, `tl05` về đúng đường cong mượt mà của bản `4.0`.
+- Cài đặt animation `Zoom-In / Tilt-Up / Sideways-Pan` biên độ nét an toàn (`<= 1.14x`) cho `S06–S08`.
+- Thay mode `net-rally-20s` bằng `solar-arc` hòa quyện cùng 3 bức ảnh Bình minh → Trưa → Hoàng hôn/Đêm ở `S12`.
+
+### Phase 4 — Cập Nhật & Chạy Hard Harness `v5.5` (`G1 → G4` 100% PASS)
+- Kiểm tra tự động 0 tọa độ GPS ở `S14–S15`, 0 phóng đại quá `1.18x`, đủ 4 hình khắc linh vật (`falcon`, `panther`, `tiger`, `dragon`), đủ 6 đánh giá có avatar, và 100% ảnh đạt độ phân giải HD sắc nét.

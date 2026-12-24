@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ShuttleSlot Flagship — Signature Components
-   Scroll Cue · Hotspots · 3D Metallic Tier Cards · Magnetic CTA · Partner Modal
+   ShuttleSlot Flagship — Signature Components (v5.5)
+   Scroll Cue · Hotspots · Animal-Engraved Metallic Tier Cards · CTA · Modal
    ========================================================================== */
 
 /* === MINIMAL SCROLL CUE (SCENE 01) === */
@@ -71,6 +71,11 @@
   filter: brightness(1.06);
 }
 
+.btn-primary-luminous.is-gripping {
+  box-shadow: 0 0 0 6px rgba(217, 249, 157, 0.28), 0 18px 56px rgba(16, 185, 129, 0.72);
+  filter: brightness(1.12);
+}
+
 .btn-glass-outline {
   display: inline-flex;
   align-items: center;
@@ -93,115 +98,73 @@
   box-shadow: 0 0 28px rgba(16, 185, 129, 0.22);
 }
 
-/* === INTERACTIVE HOTSPOTS (SCENE 08) === */
-.hotspot-wrap {
-  position: absolute;
-  z-index: 8;
-  transform: translate(-50%, -50%);
-}
-
-.hotspot-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  position: relative;
-}
-
-.hotspot-btn::before {
-  content: '';
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent-emerald-bright);
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.72);
-  z-index: 2;
-}
-
-.hotspot-btn::after {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent-emerald-bright);
-  animation: hotspotPulse 2.4s ease-out infinite;
-}
-
+/* Removed round info hotspot buttons per v5.5 polish */
 @keyframes hotspotPulse {
   0% { transform: scale(1); opacity: 0.85; }
   100% { transform: scale(2.6); opacity: 0; }
 }
 
-.hotspot-popover {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 6px);
-  transform: translateX(-50%) translateY(8px);
-  width: min(240px, 68vw);
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: rgba(7, 15, 24, 0.90);
-  color: var(--text-dark-primary);
-  border: 1px solid rgba(52, 211, 153, 0.36);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s var(--ease-shuttle);
-  z-index: var(--z-popover);
-}
-
-.hotspot-wrap.is-open .hotspot-popover {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
-}
-
-.hotspot-popover__title {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-emerald-bright);
-  margin-bottom: 4px;
-}
-
-.hotspot-popover__desc {
-  font-size: 0.82rem;
-  line-height: 1.48;
-  color: #e2e8f0;
-}
-
-/* === 3D METALLIC MEMBERSHIP TIER CARDS (SCENE 15) === */
+/* === ANIMAL-ENGRAVED LUXURY METALLIC TIER CARDS (SCENE 16 · COMPACT TOP-ALIGNED) === */
 .tier-card {
   position: relative;
-  aspect-ratio: 1.586 / 1;
+  min-height: 224px;
   border-radius: 20px;
-  padding: 20px 22px;
+  padding: 16px 18px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 10px;
   border: 1px solid rgba(255, 255, 255, 0.20);
   overflow: hidden;
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.24);
   transform-style: preserve-3d;
   will-change: transform, opacity;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.tier-card[data-tier="bronze"] { background: var(--tier-bronze-bg); }
-.tier-card[data-tier="silver"] { background: var(--tier-silver-bg); }
-.tier-card[data-tier="gold"] { background: var(--tier-gold-bg); }
+.tier-card[data-tier="bronze"] { background: var(--tier-bronze-bg); color: rgba(251, 191, 146, 0.36); }
+.tier-card[data-tier="silver"] { background: var(--tier-silver-bg); color: rgba(226, 232, 240, 0.38); }
+.tier-card[data-tier="gold"] {
+  background: var(--tier-gold-bg);
+  color: rgba(253, 224, 71, 0.42);
+  border-color: rgba(251, 191, 36, 0.44);
+}
 .tier-card[data-tier="platinum"] {
   background: var(--tier-platinum-bg);
-  border-color: rgba(52, 211, 153, 0.45);
+  color: rgba(110, 231, 183, 0.50);
+  border-color: rgba(52, 211, 153, 0.58);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.62), 0 0 34px rgba(16, 185, 129, 0.20), inset 0 1px 0 rgba(217, 249, 157, 0.32);
+}
+
+/* Native Generated Metallic Animal Card Artwork Layer (Zero SVG Doodles!) */
+.tier-card__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 44%;
+  transform: scale(1.06);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.45s var(--ease-shuttle);
+}
+
+.tier-card__art.is-loaded {
+  opacity: 1;
+}
+
+.tier-card:hover .tier-card__art.is-loaded {
+  transform: scale(1.10);
+}
+
+.tier-card__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(96deg, rgba(5, 8, 15, 0.78) 0%, rgba(5, 8, 15, 0.44) 50%, rgba(5, 8, 15, 0.04) 100%);
 }
 
 .tier-card::after {
@@ -211,7 +174,7 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease;
-  background: radial-gradient(280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.26), transparent 65%);
+  background: radial-gradient(280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.24), transparent 65%);
 }
 
 .tier-card:hover::after {
@@ -219,39 +182,127 @@
 }
 
 .tier-card__top {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
+}
+
+.tier-card__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tier-card__chip {
+  width: 24px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.46);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.08));
+  position: relative;
+}
+
+.tier-card__chip::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 2px;
 }
 
 .tier-card__name {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.80rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   color: #ffffff;
 }
 
 .tier-card__discount {
   font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--accent-shuttle-lime);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 8, 15, 0.46);
+  border: 1px solid rgba(217, 249, 157, 0.34);
+}
+
+.tier-card__meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .tier-card__threshold {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  color: rgba(248, 250, 252, 0.72);
-  margin-bottom: 4px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: rgba(248, 250, 252, 0.86);
 }
 
-.tier-card__perk {
-  font-size: 0.84rem;
+.tier-card__pass {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(217, 249, 157, 0.92);
+}
+
+.tier-card__perks {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 auto;
+}
+
+.tier-card__perk-item {
+  position: relative;
+  padding-left: 17px;
+  font-size: 0.78rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.35;
   color: #f8fafc;
+}
+
+.tier-card__perk-item::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-shuttle-lime);
+}
+
+.tier-card__foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(248, 250, 252, 0.64);
 }
 
 /* === CORPORATE PARTNER MODAL (#partner-modal) === */
@@ -384,19 +435,4 @@
   color: var(--accent-emerald-bright);
   font-size: 1.4rem;
   margin-bottom: 14px;
-}
-
-/* === OPENING CURTAIN (SCENE 01) === */
-#opening-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-curtain);
-  background: #05080f;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-#opening-curtain.is-active {
-  opacity: 1;
 }

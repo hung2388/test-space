@@ -1,12 +1,13 @@
 /* ==========================================================================
-   ShuttleSlot Flagship — Micro-Interactions & Corporate Partner Modal (v4.0)
-   Zero native browser dialogs · Optical Photo Pins · Realistic Glare Compare
+   ShuttleSlot Flagship — Micro-Interactions, Pins, Glare & Hand-Grip (v5.5)
+   Zero native browser dialogs · Zero S02 elastic string · EC-11 Safe Booking
    ========================================================================== */
-import { applyVenueToS13 } from './scroll-choreography.js';
+import { applyVenueToS14 } from './scroll-choreography.js';
+import { getAppUrl } from './config.js';
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function initInteractions({ lenis, canvas, scrollToSection, scrollToTop }) {
+export function initInteractions({ lenis, canvas, scrollToSection, scrollToTop, hasS17GripVideo }) {
   // 1. Header anchor smooth scroll & Back to top
   document.querySelectorAll('[data-scroll-target]').forEach((el) => {
     el.addEventListener('click', (e) => {
@@ -20,47 +21,18 @@ export function initInteractions({ lenis, canvas, scrollToSection, scrollToTop }
 
   document.getElementById('back-to-top')?.addEventListener('click', () => scrollToTop());
 
-  // 2. Pointer parallax & Scene 02 elastic net pluck
-  let lastY = window.innerHeight * 0.5;
-  const s02Beam = document.getElementById('s02-beam');
-
+  // 2. Subtle pointer parallax for Volumetric Lights & Bokeh (NO S02 net pluck!)
   window.addEventListener(
     'pointermove',
     (e) => {
       const nx = e.clientX / window.innerWidth;
       const ny = e.clientY / window.innerHeight;
       canvas.setState({ pointerX: nx, pointerY: ny });
-
-      const netY = window.innerHeight * 0.54;
-      if ((lastY < netY && e.clientY >= netY) || (lastY > netY && e.clientY <= netY)) {
-        canvas.pluckNet(nx, (e.clientY > lastY ? 1 : -1) * 16);
-      }
-      lastY = e.clientY;
-
-      if (s02Beam && !prefersReducedMotion) {
-        s02Beam.style.transform = `translate3d(${((nx - 0.5) * 28).toFixed(1)}px, ${((ny - 0.5) * 16).toFixed(1)}px, 0)`;
-      }
     },
     { passive: true }
   );
 
-  // 3. Scene 06 Optical Surface Pins synced with 3 cards
-  const surfacePins = document.querySelectorAll('[data-surface-pin]');
-  const surfaceSpecs = document.querySelectorAll('[data-surface-spec]');
-  const selectSurface = (id) => {
-    surfacePins.forEach((p) => p.classList.toggle('is-active', p.dataset.surfacePin === id));
-    surfaceSpecs.forEach((s) => s.classList.toggle('is-active', s.dataset.surfaceSpec === id));
-  };
-  surfacePins.forEach((p) => {
-    p.addEventListener('mouseenter', () => selectSurface(p.dataset.surfacePin));
-    p.addEventListener('click', () => selectSurface(p.dataset.surfacePin));
-  });
-  surfaceSpecs.forEach((s) => {
-    s.addEventListener('mouseenter', () => selectSurface(s.dataset.surfaceSpec));
-    s.addEventListener('click', () => selectSurface(s.dataset.surfaceSpec));
-  });
-
-  // 4. Scene 07 Real Ceiling Photo Glare Compare Toggle
+  // 3. Scene 07 Full-Bleed Ceiling Lighting Glare Compare Toggle
   const lightBtns = document.querySelectorAll('[data-light-mode]');
   const s07Stage = document.getElementById('s07-photo-stage');
   lightBtns.forEach((btn) => {
@@ -71,47 +43,36 @@ export function initInteractions({ lenis, canvas, scrollToSection, scrollToTop }
     });
   });
 
-  // 5. Scene 08 Interactive Hotspots
-  const hotspotWraps = document.querySelectorAll('.hotspot-wrap');
-  hotspotWraps.forEach((wrap) => {
-    const btn = wrap.querySelector('.hotspot-btn');
-    btn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const willOpen = !wrap.classList.contains('is-open');
-      hotspotWraps.forEach((h) => h.classList.remove('is-open'));
-      if (willOpen) wrap.classList.add('is-open');
-    });
-  });
-  document.addEventListener('click', () => {
-    hotspotWraps.forEach((h) => h.classList.remove('is-open'));
-  });
-
-  // 6. Scene 10 Lounge Focal Crop Tags
-  const loungeTags = document.querySelectorAll('[data-lounge-focus]');
-  const loungeImg = document.getElementById('s10-media-img');
-  const loungeCaption = document.getElementById('s10-caption');
-  loungeTags.forEach((tag) => {
+  // 6. Scene 11 Milk-Tea Drink Bar & Vending Machine Focus Tags
+  const barTags = document.querySelectorAll('[data-bar-focus]');
+  const barImg = document.getElementById('s11-media-img');
+  const barCaption = document.getElementById('s11-caption');
+  barTags.forEach((tag) => {
     tag.addEventListener('click', () => {
-      loungeTags.forEach((t) => t.classList.remove('is-active'));
+      barTags.forEach((t) => t.classList.remove('is-active'));
       tag.classList.add('is-active');
-      if (loungeImg && tag.dataset.loungePos) {
-        loungeImg.style.objectPosition = tag.dataset.loungePos;
-        loungeImg.style.transform = 'scale(1.06)';
+      if (barImg && tag.dataset.barPos) {
+        barImg.style.objectPosition = tag.dataset.barPos;
       }
-      if (loungeCaption && tag.dataset.loungeCaption) {
-        loungeCaption.textContent = tag.dataset.loungeCaption;
+      if (barCaption && tag.dataset.barCaption) {
+        barCaption.textContent = tag.dataset.barCaption;
       }
     });
   });
 
-  // 7. Scene 13 Venue Switcher (Bách Khoa <-> Cầu Giấy Real Photos)
-  document.querySelectorAll('[data-venue-switch]').forEach((btn) => {
+  // 7. Scene 14 Hanoi Real Map Pins + Tabs Switcher (Bách Khoa <-> Cầu Giấy)
+  document.querySelectorAll('#scene-14 [data-venue-switch]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyVenueToS13(btn.dataset.venueSwitch);
+      applyVenueToS14(btn.dataset.venueSwitch);
+    });
+  });
+  document.querySelectorAll('#scene-14 [data-venue-pin]').forEach((pin) => {
+    pin.addEventListener('click', () => {
+      applyVenueToS14(pin.dataset.venuePin);
     });
   });
 
-  // 8. Scene 15 3D Metallic Card Tilt + Specular Glare
+  // 8. Scene 16 3D Metallic Card Tilt + Specular Glare
   document.querySelectorAll('.tier-card').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       if (prefersReducedMotion || window.innerWidth <= 900) return;
@@ -129,7 +90,42 @@ export function initInteractions({ lenis, canvas, scrollToSection, scrollToTop }
     });
   });
 
-  // 9. Magnetic CTA Buttons
+  // 9. Scene 17 Interactive Hand-Grip Finale -> Navigate into Booking (EC-11 Safe!)
+  const s17BookBtn = document.getElementById('s17-cta-book');
+  const s17Stage = document.getElementById('s17-stage');
+  const s17Label = document.getElementById('s17-cta-label');
+  const s17GripVideo = document.getElementById('s17-grip-video');
+  let gripInProgress = false;
+
+  s17BookBtn?.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+
+    e.preventDefault();
+    if (gripInProgress) return;
+    gripInProgress = true;
+
+    const targetHref = s17BookBtn.getAttribute('href') || getAppUrl('/booking.html');
+
+    if (prefersReducedMotion) {
+      window.location.assign(targetHref);
+      return;
+    }
+
+    s17BookBtn.classList.add('is-gripping');
+    s17Stage?.classList.add('is-gripping');
+    if (s17Label) s17Label.textContent = 'Đang vào sân...';
+
+    if (hasS17GripVideo && s17GripVideo) {
+      s17GripVideo.currentTime = 0;
+      s17GripVideo.play().catch(() => {});
+    }
+
+    window.setTimeout(() => {
+      window.location.assign(targetHref);
+    }, 650);
+  });
+
+  // 10. Magnetic CTA Buttons
   document.querySelectorAll('.btn-magnetic').forEach((btn) => {
     btn.addEventListener('pointermove', (e) => {
       if (prefersReducedMotion) return;
@@ -143,7 +139,7 @@ export function initInteractions({ lenis, canvas, scrollToSection, scrollToTop }
     });
   });
 
-  // 10. Corporate Partner Modal (`#partner-modal`) + Inline Validation
+  // 11. Corporate Partner Modal (`#partner-modal`) + Inline Validation
   initPartnerModal(lenis);
 }
 

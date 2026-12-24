@@ -1,5 +1,6 @@
 /* ==========================================================================
-   ShuttleSlot Flagship — Configuration & Authentic Brand Data (Spec 04 v4.0)
+   ShuttleSlot Flagship — Configuration & Authentic Brand Data (Spec 04 v5.5)
+   17-Scene Zero-Photoshop · Zero GPS Coords Display · Auto-Upgrade Assets
    ========================================================================== */
 
 function resolveAppBaseUrl() {
@@ -21,20 +22,21 @@ export const OPEN_APP_IN_NEW_TAB = true;
 export const SCENE_HEIGHTS = {
   1: 180,
   2: 185,
-  3: 175,
+  3: 180,
   4: 190,
   5: 195,
   6: 180,
-  7: 175,
-  8: 190,
-  9: 180,
-  10: 170,
-  11: 185,
-  12: 180,
-  13: 190,
-  14: 175,
-  15: 185,
-  16: 180,
+  7: 180,
+  8: 180,
+  9: 190,
+  10: 185,
+  11: 180,
+  12: 260,
+  13: 180,
+  14: 190,
+  15: 180,
+  16: 195,
+  17: 185,
 };
 
 export const VENUES = [
@@ -43,15 +45,14 @@ export const VENUES = [
     branchId: 1,
     code: 'HN-HBT',
     name: 'ShuttleSlot Bách Khoa',
-    district: 'Hai Bà Trưng · Hà Nội',
+    areaBadge: 'KHU VỰC LÊ THANH NGHỊ · HAI BÀ TRƯNG',
+    district: 'Khu vực Lê Thanh Nghị · Hai Bà Trưng, Hà Nội',
     city: 'Hà Nội',
-    coords: '21.0055° N · 105.8431° E',
     courtsTotal: 8,
     breakdown: '05 STD · 02 VIP · 01 PRO',
     hoursWeekday: 'T2–T6: 06:00 – 22:00',
     hoursWeekend: 'T7–CN: 05:00 – 23:00',
-    highlight: 'Tổ hợp trọng điểm trung tâm Thủ đô với sân Competition chuẩn giải đấu.',
-    image: 'assets/images/court-competition.jpg',
+    highlight: 'Ngay gần Bách Khoa, có sân thi đấu.',
     bookingPath: '/booking.html?branch_id=1',
   },
   {
@@ -59,15 +60,14 @@ export const VENUES = [
     branchId: 2,
     code: 'HN-CG',
     name: 'ShuttleSlot Cầu Giấy',
-    district: 'Cầu Giấy · Hà Nội',
+    areaBadge: 'KHU VỰC TRẦN THÁI TÔNG · CẦU GIẤY',
+    district: 'Khu vực Trần Thái Tông · Cầu Giấy, Hà Nội',
     city: 'Hà Nội',
-    coords: '21.0362° N · 105.7906° E',
     courtsTotal: 6,
     breakdown: '04 STD · 02 VIP',
     hoursWeekday: 'T2–T6: 06:00 – 22:00',
     hoursWeekend: 'T7–CN: 05:00 – 23:00',
-    highlight: 'Điểm hẹn rực lửa của các CLB văn phòng & tay vợt trẻ phía Tây Thủ đô.',
-    image: 'assets/images/court-standard.jpg',
+    highlight: 'Hợp với CLB văn phòng và người chơi phía Tây.',
     bookingPath: '/booking.html?branch_id=2',
   },
   {
@@ -75,15 +75,14 @@ export const VENUES = [
     branchId: 3,
     code: 'HCM-Q7',
     name: 'ShuttleSlot Phú Mỹ Hưng',
-    district: 'Quận 7 · TP. Hồ Chí Minh',
+    areaBadge: 'KHU ĐÔ THỊ PHÚ MỸ HƯNG · QUẬN 7',
+    district: 'Khu đô thị Phú Mỹ Hưng · Quận 7, TP.HCM',
     city: 'TP. Hồ Chí Minh',
-    coords: '10.7295° N · 106.7218° E',
     courtsTotal: 6,
     breakdown: '03 STD · 02 VIP · 01 PRO',
     hoursWeekday: 'T2–T6: 06:00 – 22:00',
     hoursWeekend: 'T7–CN: 05:00 – 23:00',
-    highlight: 'Chuẩn mực thi đấu & phong cách sống thể thao tại Nam Sài Gòn.',
-    image: 'assets/images/court-vip.jpg',
+    highlight: 'Có sân thi đấu và phòng VIP ở Quận 7.',
     bookingPath: '/booking.html?branch_id=3',
   },
 ];
@@ -91,10 +90,8 @@ export const VENUES = [
 export const VIDEO_SPRITES = {
   s01Lights: 'assets/videos/scene-01-lights-on.mp4',
   s03Spin: 'assets/videos/scene-03-spin.mp4',
-  s06MatStep: 'assets/videos/scene-06-mat-step.mp4',
-  s09Racket: 'assets/videos/scene-09-racket.mp4',
-  s10Lounge: 'assets/videos/scene-10-lounge.mp4',
-  s15Aura: 'assets/videos/scene-15-aura.mp4',
+  s11DrinkBar: 'assets/videos/scene-11-drink-bar.mp4',
+  s17HandGrip: 'assets/videos/scene-17-hand-grip.mp4',
 };
 
 export function getAppUrl(path = '/booking.html') {

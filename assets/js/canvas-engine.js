@@ -1,12 +1,12 @@
 /* ==========================================================================
-   ShuttleSlot Flagship — Pure-VFX 60fps Canvas Engine (Spec 04 v4.0)
-   ZERO CODED FIGURES (no wireframe courts, no box schematics, no polyline maps).
+   ShuttleSlot Flagship — Pure-VFX 60fps Canvas Engine (Spec 04 v5.5)
+   ZERO CODED FIGURES · ZERO S02 ELASTIC STRING
    4 Pure Cinema VFX Modes ONLY:
-   1. volumetric-lights (S01 ignition, S04, S11 night, S16 finale)
-   2. elastic-net       (S02 40-node physical spring tape hugging real net)
-   3. smash-impact      (S03 28 speed lines + 5 slipstream ribbons + 2 shock chevrons
-                         + impact flash, 3 shockwaves & 48 radial floor sparks)
-   4. prestige-bokeh    (S15 subtle emerald & champagne gold light dust)
+   1. volumetric-lights (S01 v4.0 smooth ignition, S04, S12 night, S17 finale)
+   2. smash-impact      (S03 28 speed lines + 5 slipstream ribbons + impact burst)
+   3. solar-arc         (S12 Sunrise -> Noon -> Sunset sky orb & warm rays synced
+                         with the 3-photo progression 05:00 -> 23:00)
+   4. prestige-bokeh    (S16 subtle emerald & champagne gold light dust)
    ========================================================================== */
 
 export class VfxArenaCanvas {
@@ -24,21 +24,17 @@ export class VfxArenaCanvas {
       mode: 'volumetric-lights',
       volumetricAlpha: 0.75,
       volumetricIntensity: 1.0,
-      s02Opacity: 0,
       s03Opacity: 0,
       s03Progress: 0,
       smashPhase: 'ready',
       smashFlight: 0,
       smashImpact: 0,
+      solarOpacity: 0,
+      solarProgress: 0,
       auraOpacity: 0,
       pointerX: 0.5,
       pointerY: 0.5,
     };
-
-    // 40-node elastic wave simulation for Scene 02 badminton net
-    this.netNodes = 40;
-    this.netDisp = new Float32Array(this.netNodes);
-    this.netVel = new Float32Array(this.netNodes);
 
     // 48 radial floor sparks for Scene 03 smash impact
     this.impactSparks = Array.from({ length: 48 }, (_, i) => {
@@ -93,13 +89,6 @@ export class VfxArenaCanvas {
     Object.assign(this.state, partial);
   }
 
-  pluckNet(normX, impulse = 16) {
-    const idx = Math.max(2, Math.min(this.netNodes - 3, Math.round(normX * (this.netNodes - 1))));
-    this.netVel[idx] += impulse;
-    this.netVel[idx - 1] += impulse * 0.6;
-    this.netVel[idx + 1] += impulse * 0.6;
-  }
-
   start() {
     if (!this.ctx || this.running) return;
     this.running = true;
@@ -122,18 +111,6 @@ export class VfxArenaCanvas {
   }
 
   stepPhysics() {
-    const tension = 0.16;
-    const damping = 0.945;
-    const restore = 0.036;
-    const acc = new Float32Array(this.netNodes);
-    for (let i = 1; i < this.netNodes - 1; i++) {
-      acc[i] = (this.netDisp[i - 1] + this.netDisp[i + 1] - 2 * this.netDisp[i]) * tension - this.netDisp[i] * restore;
-    }
-    for (let i = 1; i < this.netNodes - 1; i++) {
-      this.netVel[i] = (this.netVel[i] + acc[i]) * damping;
-      this.netDisp[i] += this.netVel[i];
-    }
-
     for (const m of this.dustMotes) {
       m.x += m.vx;
       m.y += m.vy;
@@ -156,17 +133,17 @@ export class VfxArenaCanvas {
       ctx.restore();
     }
 
-    if (this.state.s02Opacity > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = this.state.s02Opacity;
-      this.drawElasticNetTape(ctx, w, h);
-      ctx.restore();
-    }
-
     if (this.state.s03Opacity > 0.01) {
       ctx.save();
       ctx.globalAlpha = this.state.s03Opacity;
       this.drawSmashVfx(ctx, w, h);
+      ctx.restore();
+    }
+
+    if (this.state.solarOpacity > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = this.state.solarOpacity;
+      this.drawSolarArc(ctx, w, h);
       ctx.restore();
     }
 
@@ -178,7 +155,7 @@ export class VfxArenaCanvas {
     }
   }
 
-  /* --- VFX MODE 1: VOLUMETRIC STADIUM SPOTLIGHTS + FLOATING ARENA MIST --- */
+  /* --- VFX MODE 1: VOLUMETRIC STADIUM SPOTLIGHTS --- */
   drawVolumetricLights(ctx, w, h) {
     const intensity = this.state.volumetricIntensity;
     const sway = Math.sin(this.time * 0.45) * 32 + (this.state.pointerX - 0.5) * 44;
@@ -187,7 +164,6 @@ export class VfxArenaCanvas {
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
 
-    // Twin overhead volumetric stadium beams descending onto real court photography
     const drawCone = (topX, spreadTop, botX, spreadBot, r, g, b, peakA) => {
       const grad = ctx.createLinearGradient(topX, 0, botX, h * 0.92);
       grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${peakA * intensity * breath})`);
@@ -206,7 +182,6 @@ export class VfxArenaCanvas {
     drawCone(w * 0.36 + sway * 0.35, w * 0.06, w * 0.44 + sway, w * 0.24, 52, 211, 153, 0.16);
     drawCone(w * 0.64 - sway * 0.25, w * 0.06, w * 0.56 - sway * 0.7, w * 0.24, 217, 249, 157, 0.11);
 
-    // Subtle floating illuminated dust motes caught in the stadium beams
     for (const m of this.dustMotes) {
       const px = m.x * w + (this.state.pointerX - 0.5) * 16;
       const py = m.y * h + (this.state.pointerY - 0.5) * 10;
@@ -218,38 +193,13 @@ export class VfxArenaCanvas {
     ctx.restore();
   }
 
-  /* --- VFX MODE 2: 40-NODE ELASTIC SPRING NET TAPE (S02) --- */
-  drawElasticNetTape(ctx, w, h) {
-    const netY = h * 0.54;
-    const n = this.netNodes;
-    const grad = ctx.createLinearGradient(0, netY, w, netY);
-    grad.addColorStop(0, 'rgba(248, 250, 252, 0.05)');
-    grad.addColorStop(0.50, 'rgba(248, 250, 252, 0.24)');
-    grad.addColorStop(0.72, 'rgba(52, 211, 153, 0.55)');
-    grad.addColorStop(1, 'rgba(248, 250, 252, 0.16)');
-
-    ctx.beginPath();
-    for (let i = 0; i < n; i++) {
-      const x = (i / (n - 1)) * w;
-      const y = netY + this.netDisp[i];
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 2.0;
-    ctx.shadowColor = 'rgba(16, 185, 129, 0.35)';
-    ctx.shadowBlur = 10;
-    ctx.stroke();
-  }
-
-  /* --- VFX MODE 3: 426 KM/H SMASH SPEED FIELD & COURT IMPACT (S03) --- */
+  /* --- VFX MODE 2: 426 KM/H SMASH SPEED FIELD & COURT IMPACT (S03) --- */
   drawSmashVfx(ctx, w, h) {
     const p = this.state.s03Progress;
     const imp = this.state.smashImpact;
     const flight = this.state.smashFlight;
     const isPlunging = this.state.smashPhase === 'plunging';
 
-    // Subtle glowing emerald PVC mat floor reflection plane in lower third
     const horizonY = h * 0.67;
     const vanishX = w * (0.56 + (this.state.pointerX - 0.5) * 0.03);
     const camZ = 8.4 - p * 1.1;
@@ -294,7 +244,6 @@ export class VfxArenaCanvas {
       ctx.stroke();
     });
 
-    // 28 Dense 34° High-Velocity Speed Lines
     const streakK = isPlunging ? 3.8 : imp > 0 && imp < 0.45 ? 1.8 : 0.65;
     ctx.save();
     ctx.translate(w * 0.5, h * 0.46);
@@ -325,11 +274,10 @@ export class VfxArenaCanvas {
     }
     ctx.restore();
 
-    // 5 Parallel Slipstream Wake Ribbons + 2 Air-Pressure Shock Chevrons
     const xStart = -w * 0.12;
     const yStart = -h * 0.12;
     const xImpact = w * 0.67;
-    const yImpact = h * 0.81;
+    const yImpact = h * 0.77;
 
     if (flight > 0.01) {
       const tailFade = Math.max(0, 1 - imp * 1.6);
@@ -384,7 +332,6 @@ export class VfxArenaCanvas {
       }
     }
 
-    // Impact Flash + 3 Shockwaves + 48 Sparks
     if (imp > 0.005) {
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
@@ -423,7 +370,50 @@ export class VfxArenaCanvas {
     }
   }
 
-  /* --- VFX MODE 4: PRESTIGE BOKEH DUST (S15) --- */
+  /* --- VFX MODE 3: SOLAR ARC SUNRISE -> NOON -> SUNSET (S12 · 05:00 -> 23:00) --- */
+  drawSolarArc(ctx, w, h) {
+    const p = Math.max(0, Math.min(1, this.state.solarProgress));
+    // Sun travels smoothly across sky from p=0.00 (05:00 Sunrise Left) -> p=0.40 (12:00 Noon Top) -> p=0.76 (18:30 Sunset Right)
+    if (p > 0.84) return;
+    const sunT = Math.min(1, p / 0.80);
+    const sx = w * (0.10 + sunT * 0.80);
+    // Parabolic arch peaking cleanly at noon (sunT = 0.5)
+    const arch = 4 * sunT * (1 - sunT);
+    const sy = h * (0.76 - arch * 0.62);
+
+    const fadeOut = p > 0.68 ? Math.max(0, 1 - (p - 0.68) / 0.16) : 1;
+    // Color shifts naturally: Warm Sunrise Orange -> Pure Daylight White-Gold -> Deep Sunset Amber-Rose
+    let r = 255;
+    let g = 185;
+    let b = 95;
+    if (sunT > 0.25 && sunT < 0.72) {
+      const mid = 1 - Math.abs(sunT - 0.48) / 0.24;
+      g = Math.round(195 + mid * 55);
+      b = Math.round(110 + mid * 110);
+    } else if (sunT >= 0.72) {
+      g = 128;
+      b = 88;
+    }
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+
+    // Wide atmospheric solar halo
+    const radius = Math.min(w, h) * 0.42;
+    const grad = ctx.createRadialGradient(sx, sy, 6, sx, sy, radius);
+    grad.addColorStop(0, `rgba(255, 255, 245, ${0.72 * fadeOut})`);
+    grad.addColorStop(0.18, `rgba(${r}, ${g}, ${b}, ${0.42 * fadeOut})`);
+    grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${0.12 * fadeOut})`);
+    grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* --- VFX MODE 4: PRESTIGE BOKEH DUST (S16) --- */
   drawPrestigeBokeh(ctx, w, h) {
     ctx.save();
     for (const m of this.dustMotes) {

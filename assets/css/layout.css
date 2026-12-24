@@ -149,6 +149,28 @@ main#film-root {
   height: calc(var(--scene-vh, 180) * 1vh);
 }
 
+/* Only Scene 01 -> 02 uses sticky-layer overlap for the pitch-black -> silhouette -> text handoff */
+@media (min-width: 901px) {
+  html.js-motion-ready .scene--01 {
+    z-index: 1;
+    height: calc(var(--scene-vh, 180) * 1vh + 100vh);
+    pointer-events: none;
+  }
+
+  html.js-motion-ready .scene--01 .scene__stage {
+    pointer-events: auto;
+  }
+
+  html.js-motion-ready .scene--02 {
+    z-index: 2;
+    margin-top: -100vh;
+  }
+
+  html.js-motion-ready .scene--02 .scene__stage {
+    will-change: opacity;
+  }
+}
+
 .scene[data-theme="light"] {
   color: var(--text-light-primary);
 }
